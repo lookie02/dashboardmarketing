@@ -1,0 +1,2675 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="light only">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Executive Marketing Dashboard — Toko</title>
+<meta name="theme-color" content="#FFC72C">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EXC Toko">
+<meta name="application-name" content="EXC Toko">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:light;
+  --yl:#FFC72C;--yl-d:#B98700;--yl-l:#FFF6D6;--yl-b:#FFE083;
+  --ch:#1F2128;--ch2:#292C35;--ch3:#343842;
+  --bg:#F6F6F3;--bg2:#EEEEE9;--card:#FFFFFF;--card2:#FAFAF8;
+  --txt:#1F2128;--txt2:#41454F;--mut:#80848F;--bdr:#E9E8E2;
+  --grn:#16A34A;--grn-l:#F0FDF4;--red:#DC2626;--red-l:#FEF2F2;
+  --blue:#1877F2;--blue-l:#EFF6FF;
+  --shd:0 1px 2px rgba(31,33,40,.04),0 6px 20px rgba(31,33,40,.05);--shd2:0 2px 4px rgba(31,33,40,.05),0 14px 34px rgba(31,33,40,.10);
+  --font:'Plus Jakarta Sans',-apple-system,sans-serif;--r:18px;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--txt);min-height:100vh;transition:background .25s,color .25s}
+
+/* ── TOPBAR ── */
+.topbar{background:var(--ch);padding:10px 20px 0;position:sticky;top:0;z-index:200;box-shadow:0 2px 16px rgba(0,0,0,.3)}
+.topbar-row1{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px}
+.topbar-row2{display:flex;align-items:center;gap:8px;padding:8px 0 10px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.08)}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{width:36px;height:36px;border-radius:9px;background:var(--yl);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:var(--ch);flex-shrink:0}
+.brand-name{font-size:14px;font-weight:700;color:#fff;line-height:1.2}
+.brand-sub{font-size:10px;color:rgba(255,255,255,.4);font-weight:400}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.tbtn{height:34px;padding:0 14px;border-radius:8px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:rgba(255,255,255,.75);font-family:var(--font);font-size:11.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .15s;white-space:nowrap}
+.tbtn:hover{border-color:var(--yl);color:var(--yl)}
+.tbtn.active{background:var(--yl);border-color:var(--yl);color:var(--ch)}
+.tbtn.spin svg{animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.month-sel{height:34px;padding:0 28px 0 10px;border-radius:8px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);font-family:var(--font);font-size:11.5px;font-weight:600;cursor:pointer;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='rgba(255,255,255,.6)' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 8px center;outline:none}
+.month-now-lbl{height:34px;padding:0 12px;border-radius:8px;border:1.5px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:rgba(255,255,255,.85);font-family:var(--font);font-size:11.5px;font-weight:600;display:flex;align-items:center}
+.update-badge{font-size:10px;color:rgba(255,255,255,.35);white-space:nowrap}
+
+/* ── LAYOUT ── */
+.main{max-width:1400px;margin:0 auto;padding:22px 24px 40px}
+
+/* ── SECTION LABEL ── */
+.slbl{display:block;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--mut);padding:22px 0 10px}
+.slbl:first-child{padding-top:0}
+.page-tabs{display:flex;gap:8px;margin-bottom:16px;border-bottom:1.5px solid var(--bdr);padding-bottom:0}
+.ptab{font-family:var(--font);font-size:12.5px;font-weight:700;padding:10px 18px;border:none;background:none;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.ptab.active{color:var(--txt);border-bottom-color:var(--yl)}
+
+/* ── STATUS BANNER ── */
+.status-banner{border-radius:var(--r);padding:11px 16px;margin-bottom:22px;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:500;line-height:1.5}
+.status-banner.loading{background:var(--yl-l);border:1px solid var(--yl-b);color:#7A6000}
+.status-banner.error{background:var(--red-l);border:1px solid #FECACA;color:var(--red)}
+.status-banner.ok{background:var(--grn-l);border:1px solid #BBF7D0;color:#15803D}
+
+/* ── KPI GRID ── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:4px}
+@media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:750px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi-grid-5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1200px){.kpi-grid-5{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:750px){.kpi-grid-5{grid-template-columns:repeat(2,1fr)}}
+.advisor-panel{background:linear-gradient(180deg,#F0F5FF,var(--card) 60px);border-radius:var(--r);border:1px solid #D6E4FF;box-shadow:var(--shd);padding:16px;margin-bottom:14px}
+.advisor-head{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.advisor-head-ico{font-size:22px}
+.advisor-head-title{font-size:13px;font-weight:800;color:var(--txt)}
+.advisor-head-sub{font-size:10.5px;color:var(--mut);margin-top:1px}
+.advisor-item{display:flex;gap:10px;padding:11px 12px;border-radius:10px;margin-bottom:8px;background:var(--card);border:1px solid var(--bdr);border-left:4px solid var(--bdr)}
+.advisor-item:last-child{margin-bottom:0}
+.advisor-ico{font-size:17px;flex-shrink:0;line-height:1.3}
+.advisor-title{font-size:12px;font-weight:800;color:var(--txt);margin-bottom:3px}
+.advisor-text{font-size:11px;color:var(--txt2);line-height:1.6}
+.advisor-item.pri-action{border-left-color:#0866FF;background:#F5F9FF}
+.advisor-item.pri-urgent{border-left-color:var(--red);background:#FEF2F2}
+.advisor-item.pri-warn{border-left-color:#D97706;background:#FFFBEB}
+.advisor-item.pri-good{border-left-color:var(--grn);background:#F0FDF4}
+.advisor-item.pri-info{border-left-color:var(--mut);background:var(--bg)}
+
+.kpi-card{background:var(--card);border-radius:var(--r);padding:16px 15px;box-shadow:var(--shd);border:1px solid var(--bdr);border-top:3px solid var(--bdr);position:relative;overflow:hidden;transition:box-shadow .15s}
+.kpi-card:hover{box-shadow:var(--shd2)}
+.kpi-card.hero{background:var(--ch);border-color:transparent;border-top:3px solid var(--yl)}
+.kpi-card.good{border-top-color:var(--grn)}
+.kpi-card.warn{border-top-color:#F59E0B}
+.kpi-card.bad{border-top-color:var(--red)}
+.kpi-ico{font-size:18px;margin-bottom:6px;display:block;opacity:.85}
+.kpi-lbl{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);display:block;margin-bottom:5px}
+.kpi-card.hero .kpi-lbl{color:rgba(255,255,255,.4)}
+.kpi-val{font-size:22px;font-weight:800;color:var(--txt);display:block;line-height:1.1}
+.kpi-card.hero .kpi-val{color:var(--yl)}
+.kpi-sub{font-size:10px;color:var(--mut);margin-top:5px;display:block}
+.kpi-card.hero .kpi-sub{color:rgba(255,255,255,.3)}
+.kpi-delta{font-size:10.5px;font-weight:600;margin-top:5px;display:block}
+.kpi-delta.up{color:var(--grn)}
+.kpi-delta.dn{color:var(--red)}
+.kpi-delta.neu{color:var(--mut)}
+.kpi-prog{background:var(--bdr);border-radius:99px;height:4px;margin-top:8px;overflow:hidden}
+.kpi-prog-fill{height:100%;border-radius:99px;transition:width .6s}
+
+/* ── AD SPEND INPUT PANEL ── */
+.ad-panel{background:var(--card);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shd);border:1px solid var(--bdr);margin-bottom:4px}
+.ad-title{font-size:12px;font-weight:700;margin-bottom:12px;color:var(--txt);display:flex;align-items:center;gap:7px}
+.ad-grid{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:end}
+@media(max-width:600px){.ad-grid{grid-template-columns:1fr 1fr;}}
+.flbl{display:block;font-size:10px;font-weight:600;color:var(--mut);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em}
+.finp{width:100%;height:36px;padding:0 10px;border:1.5px solid var(--bdr);border-radius:9px;font-family:var(--font);font-size:12px;font-weight:500;color:var(--txt);background:var(--card2);outline:none;transition:border-color .15s}
+.finp:focus{border-color:var(--yl)}
+.btn-save{height:36px;padding:0 18px;background:var(--yl);color:var(--ch);font-family:var(--font);font-size:12px;font-weight:700;border:none;border-radius:9px;cursor:pointer;white-space:nowrap;transition:all .15s}
+.btn-save:hover{background:var(--yl-d)}
+.ad-result{display:flex;gap:16px;margin-top:12px;flex-wrap:wrap}
+.ad-metric{background:var(--bg2);border-radius:9px;padding:8px 13px;font-size:11.5px}
+.ad-metric strong{display:block;font-size:15px;font-weight:800;color:var(--txt);margin-top:2px}
+
+/* ── CHARTS ── */
+.chart-grid{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin-bottom:4px}
+@media(max-width:900px){.chart-grid{grid-template-columns:1fr}}
+.chart-box{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shd);border:1px solid var(--bdr)}
+.chart-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.chart-title{font-size:12px;font-weight:700;color:var(--txt)}
+.chart-badge{font-size:9.5px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--yl-l);color:var(--yl-d)}
+canvas{max-height:260px;width:100%!important}
+
+/* ── DATA TABLE ── */
+.tbl-box{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shd);border:1px solid var(--bdr);overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}
+.tbl th{padding:7px 12px;text-align:left;font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);border-bottom:2px solid var(--bdr)}
+.tbl td{padding:8px 12px;border-bottom:1px solid var(--bdr);color:var(--txt)}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--card2)}
+.pill{display:inline-block;font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:20px}
+.pill.ok{background:var(--grn-l);color:var(--grn);border:1px solid #BBF7D0}
+.pill.bad{background:var(--red-l);color:var(--red);border:1px solid #FECACA}
+.pill.warn{background:#FFFBEB;color:#92400E;border:1px solid #FDE68A}
+
+/* ── SECTION NOTE ── */
+.sec-note{border-radius:10px;padding:10px 14px;font-size:11.5px;line-height:1.65;margin-bottom:20px;display:flex;gap:9px;align-items:flex-start}
+.sec-note-ico{font-size:15px;flex-shrink:0;margin-top:1px}
+.sec-note.ok{background:var(--grn-l);border:1px solid #BBF7D0;color:#15803D}
+.sec-note.warn{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E}
+.sec-note.bad{background:var(--red-l);border:1px solid #FECACA;color:var(--red)}
+.sec-note.info{background:var(--blue-l);border:1px solid #BFDBFE;color:#1D4ED8}
+.empty-box{text-align:center;padding:30px;color:var(--mut);font-size:12px}
+.loader-spin{display:inline-block;width:18px;height:18px;border:2px solid var(--bdr);border-top-color:var(--yl);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+
+/* ═══ SKIN v2 — Modern · Yellow / Charcoal / White ═══ */
+body{background:var(--bg);font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.topbar{background:rgba(255,255,255,.86);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--bdr);box-shadow:none;padding:12px 24px 0}
+.topbar-row1{padding-bottom:8px}
+.topbar-row2{border-top:none;padding:0 0 12px}
+.brand-logo{width:40px;height:40px;border-radius:12px;background:var(--yl);color:var(--ch);font-size:14px;font-weight:800;box-shadow:0 4px 12px rgba(255,199,44,.45)}
+.brand-name{color:var(--txt);font-size:15px;font-weight:800;letter-spacing:-.01em}
+.brand-sub{color:var(--mut);font-size:11px}
+.tbtn,.month-sel,.month-now-lbl{border:1px solid var(--bdr);background:var(--card);color:var(--txt2);border-radius:999px;box-shadow:0 1px 2px rgba(31,33,40,.04)}
+.tbtn:hover{border-color:var(--yl);color:var(--txt);background:var(--yl-l)}
+.tbtn.active{background:var(--ch);border-color:var(--ch);color:#fff}
+.month-now-lbl{background:var(--ch);border-color:var(--ch);color:var(--yl)}
+.update-badge{color:var(--mut)}
+.main{padding:26px 24px 56px}
+
+.page-tabs{display:inline-flex;gap:4px;padding:4px;background:var(--bg2);border-radius:999px;border:none;margin-bottom:22px}
+.ptab{border-radius:999px;padding:9px 20px;margin:0;border:none;font-size:12.5px;color:var(--mut);transition:all .18s}
+.ptab:hover{color:var(--txt)}
+.ptab.active{background:var(--ch);color:var(--yl);box-shadow:0 2px 8px rgba(31,33,40,.22)}
+
+.slbl{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.02em;text-transform:none;color:var(--txt);padding:30px 0 14px}
+.slbl::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--yl);flex-shrink:0}
+.page > .slbl:first-child{padding-top:4px}
+
+.status-banner{border-radius:14px;font-size:12px}
+.status-banner.loading{background:var(--yl-l);border:1px solid var(--yl-b);color:#7A5C00}
+
+.kpi-grid{gap:16px}
+.kpi-card{border:1px solid var(--bdr);border-radius:var(--r);padding:18px 18px 16px;box-shadow:var(--shd);transition:transform .18s,box-shadow .18s}
+.kpi-card:hover{transform:translateY(-2px);box-shadow:var(--shd2)}
+.kpi-card.good{border-top:1px solid var(--bdr);box-shadow:inset 0 3px 0 var(--grn),var(--shd)}
+.kpi-card.warn{border-top:1px solid var(--bdr);box-shadow:inset 0 3px 0 #F59E0B,var(--shd)}
+.kpi-card.bad{border-top:1px solid var(--bdr);box-shadow:inset 0 3px 0 var(--red),var(--shd)}
+.kpi-card.hero{border:none;background:radial-gradient(120% 140% at 100% 0%,rgba(255,199,44,.20),transparent 55%),var(--ch);box-shadow:var(--shd2)}
+.kpi-ico{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:var(--yl-l);font-size:17px;margin-bottom:12px;opacity:1}
+.kpi-card.hero .kpi-ico{background:rgba(255,199,44,.16)}
+.kpi-lbl{font-size:11px;font-weight:600;text-transform:none;letter-spacing:0;color:var(--mut);margin-bottom:6px}
+.kpi-card.hero .kpi-lbl{color:rgba(255,255,255,.62)}
+.kpi-val{font-size:25px;font-weight:800;letter-spacing:-.02em}
+.kpi-card.hero .kpi-val{color:var(--yl)}
+.kpi-sub{font-size:11px;line-height:1.5;margin-top:7px}
+.kpi-card.hero .kpi-sub{color:rgba(255,255,255,.55)}
+.kpi-prog{height:6px;margin-top:12px;background:var(--bg2)}
+
+.advisor-panel{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);box-shadow:var(--shd);padding:20px;margin:18px 0 6px;position:relative;overflow:hidden}
+.advisor-panel::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--yl)}
+.advisor-head-title{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.advisor-head-sub{font-size:11.5px}
+.advisor-item{border-radius:14px;border:1px solid var(--bdr);border-left:4px solid var(--bdr);background:var(--card2);padding:13px 15px}
+.advisor-title{font-size:12.5px}
+.advisor-text{font-size:11.5px;line-height:1.65}
+.advisor-item.pri-action{border-left-color:var(--yl);background:var(--yl-l)}
+.advisor-item.pri-urgent{border-left-color:var(--red);background:#FEF3F2}
+.advisor-item.pri-warn{border-left-color:#F59E0B;background:#FFF8E8}
+.advisor-item.pri-good{border-left-color:var(--grn);background:#F1FBF4}
+.advisor-item.pri-info{border-left-color:var(--mut);background:var(--card2)}
+
+.chart-box{border-radius:var(--r);padding:22px;border:1px solid var(--bdr);box-shadow:var(--shd)}
+.chart-title{font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+.chart-badge{background:var(--yl-l);color:var(--yl-d);padding:4px 12px;font-weight:700;font-size:10.5px}
+.sec-note{border-radius:14px}
+.sec-note.info{background:var(--card2);border:1px solid var(--bdr);color:var(--txt2)}
+.loader-spin{border-top-color:var(--yl)}
+@media(max-width:600px){
+  .main{padding:18px 14px 44px}.topbar{padding:10px 14px 0}
+  .kpi-val{font-size:18px;white-space:nowrap}.kpi-card{padding:14px}
+  .page-tabs{display:flex;width:100%}.ptab{flex:1;padding:9px 8px}
+}
+/* Mobile: angka tidak dikecilkan. Card yang angkanya kepanjangan (ditandai .kpi-long oleh skrip fit di bawah) tampil 1 kolom penuh. */
+@media(max-width:750px){
+  .kpi-val{white-space:nowrap}
+  .kpi-card.kpi-long{grid-column:1/-1}
+  .kpi-card.kpi-long .kpi-val{font-size:var(--kpi-long-fs,26px)}
+}
+
+/* ═══ PANEL PER BISNIS (Report CEO) ═══ */
+.biz{border-radius:24px;padding:20px 20px 18px;margin-bottom:22px;border:1px solid}
+.biz .slbl{padding-top:0}
+.biz-ke{background:#FFFBEA;border-color:#F8E6A4}
+.biz-km{--ac:#F77625;--ac-d:#C2540F;--ac-l:#FFEEDF;--ac-hi:#FF9A55;background:#FFF5EC;border-color:#F9D3B3}
+.biz-kons{--ac:#4F46E5;--ac-d:#3730A3;--ac-l:#E3E5FF;--ac-hi:#A5B4FC;background:#EEF0FF;border-color:#C7CCF5}
+.biz-kons .slbl{color:var(--ac-d)}
+.biz-kons .slbl::before{background:var(--ac)}
+.biz-kons .kpi-ico{background:var(--ac-l)}
+.biz-kons .kpi-card.hero{background:radial-gradient(120% 140% at 100% 0%,rgba(79,70,229,.40),transparent 55%),var(--ch)}
+.biz-kons .kpi-card.hero .kpi-ico{background:rgba(79,70,229,.30)}
+.biz-kons .kpi-card.hero .kpi-val{color:var(--ac-hi)}
+.biz-kons .kpi-card:hover{box-shadow:0 2px 4px rgba(31,33,40,.05),0 14px 34px rgba(79,70,229,.16)}
+#kpi-kons{grid-template-columns:repeat(4,1fr)}
+@media(max-width:1100px){#kpi-kons{grid-template-columns:repeat(2,1fr)}}
+.biz-km .slbl::before{background:var(--ac)}
+.biz-km .kpi-ico{background:var(--ac-l)}
+.biz-km .kpi-card.hero{background:radial-gradient(120% 140% at 100% 0%,rgba(247,118,37,.30),transparent 55%),var(--ch)}
+.biz-km .kpi-card.hero .kpi-ico{background:rgba(247,118,37,.22)}
+.biz-km .kpi-card.hero .kpi-val{color:var(--ac-hi)}
+.biz-km .kpi-card:hover{box-shadow:0 2px 4px rgba(31,33,40,.05),0 14px 34px rgba(247,118,37,.14)}
+@media(max-width:600px){.biz{padding:16px 12px 14px;border-radius:20px}}
+
+/* ═══ BREAKDOWN JASA (aksen oranye Kumasindo) ═══ */
+.jasa-wrap{--ac:#F77625;--ac-d:#C2540F;--ac-l:#FFEEDF;--ac-hi:#FF9A55;background:#FFF5EC;border:1px solid #F9D3B3;border-radius:24px;padding:20px 20px 18px;margin-bottom:22px}
+.jasa-wrap .slbl{padding-top:0}
+.jasa-wrap .slbl+.kpi-grid,.jasa-wrap .kpi-grid{margin-bottom:12px}
+.jasa-wrap .slbl::before{background:var(--ac)}
+.jasa-wrap .kpi-ico{background:var(--ac-l)}
+.jasa-wrap .kpi-card:hover{box-shadow:0 2px 4px rgba(31,33,40,.05),0 14px 34px rgba(247,118,37,.14)}
+.jasa-wrap .chart-badge{background:var(--ac-l);color:var(--ac-d)}
+.jasa-wrap .slbl.jasa-sec{padding-top:24px}
+#kpi-jasa{grid-template-columns:repeat(2,1fr)}
+#kpi-jlb{grid-template-columns:repeat(3,1fr)}
+.jlb-bar{display:flex;height:16px;border-radius:99px;overflow:hidden;background:var(--bdr)}
+.jlb-seg{height:100%}
+.jlb-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:12px;color:var(--txt2)}
+.jlb-legend b{color:var(--txt)}
+.jlb-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+@media(max-width:750px){#kpi-jlb{grid-template-columns:repeat(2,1fr)}}
+.jasa-grow-up{color:#16A34A;font-weight:700}.jasa-grow-dn{color:#DC2626;font-weight:700}.jasa-grow-nt{color:var(--mut);font-weight:600}
+.jasa-pipe .kpi-grid{margin-bottom:12px}
+#kpi-pipeline{grid-template-columns:repeat(5,1fr)}
+@media(max-width:1200px){#kpi-pipeline{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:750px){#kpi-pipeline{grid-template-columns:repeat(2,1fr)}}
+.jasa-filter{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.jasa-filter label{font-size:12px;font-weight:800;color:var(--txt)}
+.jasa-filter select{font-family:var(--font);font-size:12.5px;font-weight:700;padding:9px 34px 9px 14px;border-radius:999px;border:1px solid #F9D3B3;background:#fff;color:var(--txt);cursor:pointer;min-width:190px}
+.jasa-filter select:focus{outline:2px solid var(--ac);outline-offset:1px}
+.jasa-filter-note{font-size:10.5px;color:var(--mut)}
+.jperf-wrap{overflow-x:auto}
+.jperf{width:100%;border-collapse:collapse;font-size:12.5px}
+.jperf th{padding:9px 12px;text-align:left;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mut);border-bottom:2px solid var(--bdr)}
+.jperf th.r,.jperf td.r{text-align:right}
+.jperf td{padding:11px 12px;border-bottom:1px solid var(--bdr);color:var(--txt)}
+.jperf tr.cur td{background:#FFF5EC;font-weight:700}
+.jperf tr.tot td{font-weight:800;border-bottom:none;border-top:2px solid var(--bdr)}
+.jasa-src{font-size:10.5px;color:var(--mut);margin:-4px 0 14px;line-height:1.6}
+.jasa-donut{position:relative;height:300px}
+.jcat-list{display:flex;flex-direction:column;gap:10px}
+.jcat-item{display:flex;align-items:center;gap:10px}
+.jcat-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.jcat-name{font-size:12px;font-weight:600;color:var(--txt2);min-width:130px;flex-shrink:0}
+.jcat-bar{flex:1;background:var(--bdr);border-radius:99px;height:8px;overflow:hidden}
+.jcat-fill{height:100%;border-radius:99px}
+.jcat-pct{font-size:11px;font-weight:700;min-width:38px;text-align:right;color:var(--txt)}
+.jcat-cnt{font-size:11px;color:var(--mut);min-width:40px;text-align:right}
+@media(max-width:750px){#kpi-jasa{grid-template-columns:1fr}.jcat-name{min-width:90px}.jasa-wrap{padding:16px 12px 14px;border-radius:20px}}
+@media(max-width:600px){.ptab{font-size:11px;padding:9px 4px}}
+
+/* ═══ NAVIGASI HALAMAN: desktop = sidebar kiri, mobile/tablet = tab di atas ═══ */
+@media(min-width:1000px){
+  .main{display:grid;grid-template-columns:196px minmax(0,1fr);column-gap:26px;align-items:start}
+  .main>*{grid-column:2;min-width:0}
+  .main>.page-tabs{grid-column:1;grid-row:1 / span 12;position:sticky;top:112px;z-index:50;display:flex;flex-direction:column;gap:4px;padding:8px;width:auto;margin:0;border-radius:22px;background:#fff;border:1px solid var(--bdr);box-shadow:0 1px 2px rgba(31,33,40,.04),0 8px 24px rgba(31,33,40,.06)}
+  .main>.page-tabs .ptab{flex:none;width:100%;text-align:left;border-radius:14px;padding:12px 14px;font-size:12.5px;white-space:nowrap}
+  .main>.page-tabs .ptab:not(.active):hover{background:var(--bg2)}
+  .kpi-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:1500px){
+  .kpi-grid{grid-template-columns:repeat(4,1fr)}
+}
+.bpk-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bpk{width:100%;border-collapse:collapse;font-size:12px;min-width:540px}
+.bpk th{padding:9px 10px;text-align:right;font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);border-bottom:2px solid var(--bdr);white-space:nowrap}
+.bpk th:first-child,.bpk td:first-child{text-align:left}
+.bpk td{padding:10px;border-bottom:1px solid var(--bdr);text-align:right;color:var(--txt);white-space:nowrap}
+.bpk tr.now td{background:#FFFBEB}
+.bpk tr.tot td{font-weight:800;border-top:2px solid var(--bdr);border-bottom:none}
+.bpk .sub{display:block;font-size:10px;color:var(--mut);font-weight:500}
+.bpk .tg{display:inline-block;font-size:9px;padding:1px 6px;border-radius:99px;background:#FEF3C7;color:#92400E;font-weight:700;margin-left:4px;vertical-align:middle}
+.bpk .st{font-size:10px;font-weight:700}
+.bpk .st.done{color:var(--grn)}.bpk .st.run{color:#B45309}.bpk .st.wait{color:var(--mut)}
+.bpk-note{font-size:10.5px;color:var(--mut);line-height:1.6;margin-top:12px}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-row1">
+    <div class="brand">
+      <div class="brand-logo">KE</div>
+      <div>
+        <div class="brand-name">Executive Marketing Dashboard</div>
+        <div class="brand-sub">Divisi Toko — Kubah Emas</div>
+      </div>
+    </div>
+  </div>
+  <div class="topbar-row2">
+    <span class="month-now-lbl" id="month-now-lbl"></span>
+    <button class="tbtn" id="btn-export" onclick="exportData()">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Export CSV
+    </button>
+    <button class="tbtn" id="btn-refresh">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+      Refresh
+    </button>
+    <span class="update-badge" id="update-badge" style="margin-left:auto"></span>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- STATUS BANNER -->
+  <div class="status-banner loading" id="status-banner">
+    <div class="loader-spin"></div>
+    <span>Mengambil data dari 4 Google Sheets...</span>
+  </div>
+
+  <div class="page-tabs">
+    <button class="ptab active" id="ptab-1" onclick="showPage(1)">📊 Report CEO</button>
+    <button class="ptab" id="ptab-2" onclick="showPage(2)">🔎 Breakdown Toko</button>
+    <button class="ptab" id="ptab-3" onclick="showPage(3)">🏗️ Breakdown Jasa</button>
+  </div>
+
+  <div class="page" id="page-1">
+  <div class="biz biz-ke">
+    <span class="slbl">📊 Target vs Proyeksi Kubah Emas</span>
+    <div class="kpi-grid" id="kpi-omzet">
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    </div>
+    <div id="note-ke"></div>
+  </div>
+
+  <div class="biz biz-km">
+    <span class="slbl">📊 Target vs Proyeksi Kumasindo</span>
+    <div class="kpi-grid" id="kpi-km">
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    </div>
+    <div id="note-km"></div>
+  </div>
+
+  <div class="biz biz-kons">
+    <span class="slbl">🏛️ Konsolidasi Kubah Emas + Kumasindo</span>
+    <div class="kpi-grid" id="kpi-kons">
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    </div>
+    <div id="note-kons"></div>
+  </div>
+
+  <!-- CHARTS + DIAGNOSA PER SECTION -->
+
+  </div><!-- /page-1 -->
+
+  <div class="page" id="page-2" style="display:none">
+  <span class="slbl">🧾 Transaksi & Average Order Value</span>
+  <div class="kpi-grid" id="kpi-aov">
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+  </div>
+  <div id="nota-media-validasi"></div>
+
+  <span class="slbl">🎯 Posisi vs Target Perusahaan</span>
+  <div style="font-size:10.5px;color:var(--mut);background:var(--card2);border-radius:10px;padding:10px 12px;margin-bottom:14px;line-height:1.6">Target resmi dari manajemen (tabel FORECAST per bulan) — beda sumber dari Target Omzet di section pertama. Update otomatis tiap ganti bulan.</div>
+  <div class="kpi-grid" id="kpi-target-perusahaan">
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+  </div>
+
+  <span class="slbl">📈 Tren Harian</span>
+  <div class="chart-box">
+    <div class="chart-hd">
+      <div class="chart-title">Omset Pelanggan Harian vs Target Harian</div>
+      <span class="chart-badge" id="chart-badge-1">—</span>
+    </div>
+    <canvas id="chart-daily" style="min-height:280px"></canvas>
+    <div id="note-chart" style="margin-top:12px"></div>
+  </div>
+
+  <span class="slbl">🧾 Jumlah Nota Harian</span>
+  <div class="chart-box">
+    <div class="chart-hd">
+      <div class="chart-title">Jumlah Nota per Hari vs Ideal &amp; Trend</div>
+      <span class="chart-badge" id="chart-badge-nota">—</span>
+    </div>
+    <div style="position:relative;height:300px"><canvas id="chart-nota"></canvas></div>
+    <div id="note-nota" style="margin-top:12px"></div>
+  </div>
+
+  <span class="slbl">📅 Deal Sales V.2 per Pekan</span>
+  <div class="chart-box">
+    <div class="card-desc" style="font-size:10.5px;color:var(--mut);margin-bottom:12px">Pekan = Senin s/d Sabtu. Pekan 1 mulai dari tanggal 1 sampai Sabtu pertama (bisa lebih pendek dari 6 hari). Hari Minggu gak dihitung (toko tutup).</div>
+    <canvas id="chart-weekly" style="min-height:260px"></canvas>
+    <div id="weekly-empty" style="display:none;text-align:center;padding:30px 20px;color:var(--mut);font-size:12px">Belum ada data Omset Pelanggan buat dikelompokin per pekan.</div>
+  </div>
+
+  <span class="slbl">💸 Target Budget per Pekan — Toko Kubah Emas</span>
+  <div id="budget-toko"></div>
+
+  </div><!-- /page-2 -->
+
+  <div class="page" id="page-3" style="display:none">
+  <div class="jasa-wrap jasa-pipe">
+    <span class="slbl">🧭 Pipeline Bisnis Jasa</span>
+    <div class="jasa-src" id="pipe-src">Bulan berjalan — tidak terpengaruh pilihan periode di bawah.</div>
+    <div class="kpi-grid" id="kpi-pipeline">
+      <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    </div>
+    <div id="note-pipeline"></div>
+  </div>
+
+  <div class="jasa-wrap">
+    <span class="slbl">💸 Target Budget per Pekan — Jasa Kumasindo</span>
+    <div class="jasa-src">Bulan berjalan — tidak terpengaruh pilihan periode di bawah.</div>
+    <div id="budget-jasa"></div>
+  </div>
+
+  <div class="jasa-wrap">
+    <div class="jasa-filter">
+      <label for="jasa-period">📅 Periode</label>
+      <select id="jasa-period" onchange="setJasaPeriod(this.value)"><option value="">Memuat...</option></select>
+      <span class="jasa-filter-note">Berlaku untuk section di bawah ini saja. Pipeline di atas dan halaman lain tetap bulan berjalan.</span>
+    </div>
+    <span class="slbl">📋 Ringkasan Performa CS</span>
+    <div class="jasa-src" id="jasa-src">Sumber: Data Deals Survey — bulan berjalan</div>
+    <div class="kpi-grid" id="kpi-jasa">
+      <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+      <div class="kpi-card"><div class="kpi-lbl">Loading...</div><div class="kpi-val">—</div></div>
+    </div>
+    <div id="note-jasa-ringkasan"></div>
+
+    <span class="slbl jasa-sec">🥧 Distribusi Kategori</span>
+    <div class="chart-box">
+      <div class="chart-hd">
+        <div class="chart-title">Distribusi Kategori Survey</div>
+        <span class="chart-badge" id="jasa-donut-badge">—</span>
+      </div>
+      <div class="jasa-donut"><canvas id="chart-jasa-cat"></canvas></div>
+      <div id="note-jasa-cat" style="margin-top:12px"></div>
+    </div>
+
+    <span class="slbl jasa-sec">📑 Breakdown per Kategori</span>
+    <div class="chart-box">
+      <div class="chart-hd">
+        <div class="chart-title">Detail per Kategori</div>
+        <span class="chart-badge" id="jasa-cat-count">—</span>
+      </div>
+      <div class="jcat-list" id="jasa-cat-list"></div>
+    </div>
+
+    <span class="slbl jasa-sec">🌱 Kontribusi Meta Ads</span>
+    <div class="jasa-src" style="font-size:12.5px;font-weight:600;color:var(--txt2);margin-bottom:4px">Meta Ads sebagai penghasil Leads Baru</div>
+    <div class="jasa-src" id="jlb-src"></div>
+    <div class="jasa-src" style="font-size:12.5px;font-weight:700;color:var(--txt2);margin:14px 0 6px">Komposisi survey</div>
+    <div class="kpi-grid" id="kpi-jlb"></div>
+    <div id="note-jlr" style="margin:12px 0 0"></div>
+    <div class="chart-box" id="jlb-box" style="margin-top:12px">
+      <div class="chart-hd">
+        <div class="chart-title">Asal Survey: Leads Baru vs Lainnya</div>
+        <span class="chart-badge" id="jlb-badge">—</span>
+      </div>
+      <div class="jlb-bar" id="jlb-bar"></div>
+      <div class="jlb-legend" id="jlb-legend"></div>
+    </div>
+    <div id="note-jlb" style="margin-top:12px"></div>
+
+    <span class="slbl jasa-sec">🗓️ Performa Survey</span>
+    <div class="chart-box">
+      <div class="chart-hd">
+        <div class="chart-title">Jumlah Survey per Bulan</div>
+        <span class="chart-badge" id="jasa-perf-badge">—</span>
+      </div>
+      <div class="jperf-wrap"><table class="jperf" id="jasa-perf"></table></div>
+    </div>
+  </div>
+  </div><!-- /page-3 -->
+
+</div><!-- /main -->
+
+<script>
+// ── CONFIG ───────────────────────────────────────────
+var SHEETS = {
+  // Sheet BARU: REPORT V.2 — snapshot Omzet Real & Forecast (Target) BULAN BERJALAN saja
+  report_now: { id:'1n9Mp66i3JwJE6hdV3jevhOw8EOa1b7Lo8FvBegtsTo4', sheet:'REPORT V.2', range:'A1:E6', headers:0 },
+  // Sheet BENERAN: "KESIMPULAN" — tab di DALAM file "REPORT V.2"
+  // (spreadsheet 1n9Mp66i3...), gid=1834609864. SEBELUMNYA saya salah
+  // kira "KESIMPULAN" itu di spreadsheet OMZET/Iklan yang beda —
+  // ternyata itu 1 FILE yang sama kayak report_now, cuma TAB-nya beda.
+  // Pakai gid (bukan nama) biar lebih pasti kena tab yang tepat.
+  kesimpulan_source: { id:'1n9Mp66i3JwJE6hdV3jevhOw8EOa1b7Lo8FvBegtsTo4', gid:1834609864, sheet:'KESIMPULAN', range:'A1:D30', headers:0 },
+  // Sheet BARU: "FORECAST" — tabel Target Perusahaan per bulan
+  // (ditetapin manajemen dari awal, BUKAN hasil hitungan sistem kayak
+  // sumber report_now). A=Bulan, B=Hari, C=Target/Hari, D=Target/Bulan.
+  forecast_bulanan: { id:'1n9Mp66i3JwJE6hdV3jevhOw8EOa1b7Lo8FvBegtsTo4', gid:1593919434, sheet:'FORECAST', range:'A1:D14', headers:0 },
+  // Sheet BARU: "Data Harian Pelanggan" — blok TERPISAH di tab yang
+  // SAMA (REPORT V.2), mulai baris 126. A=Tanggal, E=JUMLAH (total
+  // Omset Umum+Tukang+Proyek harian). Range dilebarin ke row 200 biar
+  // aman nangkep data yang terus bertambah tiap hari.
+  data_pelanggan: { id:'1n9Mp66i3JwJE6hdV3jevhOw8EOa1b7Lo8FvBegtsTo4', gid:602747520, sheet:'REPORT V.2', range:'A126:K200', headers:0 },
+  // Biaya Iklan: tabel akun per bulan (kolom Realisasi + Forecast), dicari
+  // lewat KODE AKUN & NAMA BULAN — bukan nomor baris.
+  //   tab "toko"   → akun 06.1107 BIAYA IKLAN TOKO  (Kubah Emas)
+  //   tab "proyek" → akun 06.1301 BIAYA IKLAN PROYEK (Kumasindo)
+  ads_toko:   { id:'1nAEc8G_u22UoQOhBuVXUGf9bZQ3ioDVLVW3XYMc_VqQ', gid:148199424,  sheet:'toko',   range:'A25:AB25', headers:0 },
+  ads_proyek: { id:'1nAEc8G_u22UoQOhBuVXUGf9bZQ3ioDVLVW3XYMc_VqQ', gid:1001036412, sheet:'proyek', range:'A35:AB35', headers:0 },
+  // Kumasindo: tab "Database Dashboard", blok kolom E:H =
+  // Bulan | Omzet Potensi Proyek (=Deal) | Omzet Proyek terlaksana | Target
+  km_db: { id:'1HCWBJh04eLHneRhvrtqPXEzfNnqZDc_rO1bG5kCWEDU', gid:409372230, sheet:'Database Dashboard', range:'E1:H14', headers:0 },
+  // Sheet 3: PIVOT col D (tanggal) & E (jumlah transaksi/nota harian) mulai baris 10
+  // Breakdown Jasa: tab 'Data Deals Survey' (spreadsheet CS), header di baris 1
+  jasa_survey: { id:'1jquRvLJgnrgM7VcZ7zU4j8rhSr8xIl64DmqYY_VSUeU', sheet:'Data Deals Survey', headers:1 },
+  // Closing Deal (Pipeline Jasa): tab Performa Bulanan, kolom D = Jumlah Deals, baris = nama bulan
+  jasa_deal: { id:'1p13SyHmPIULD3rVdzYIYLq4A8Nd9d7A5lNu_ud2STjQ', gid:1694250830, headers:1 },
+  pivot_tx: { id:'1Ag2wEb_jP4R2RcN-fI-Em7LiDcIZwSf6PweJuXic9QM', sheet:'PIVOT', range:'D10:E500', headers:0 },
+  // Sheet 3: PIVOT col J (tanggal) & K (omzet harian) mulai baris 10 — dipakai Tren Harian, TIDAK diubah
+  pivot_omzet: { id:'1Ag2wEb_jP4R2RcN-fI-Em7LiDcIZwSf6PweJuXic9QM', sheet:'PIVOT', range:'J10:K500', headers:0 },
+  // Sheet 4: DATABASE TDK — leads pipeline from row 7 — dipakai Tren Harian (Distribusi Leads), TIDAK diubah
+  leads: { id:'1k8gxOxuiwghZW6ldkXrrvHpOD7zOau9zgWfypJL0DNs', sheet:'Database TDK', range:'A7:K', headers:0 },
+  // Sheet 2: RINGKASAN HARIAN — daily summary
+  harian: { id:'1Z3kXM4e4Ic6YUhhYzB3mrlSwXAbrYqJedgNDsbNtmuk', sheet:'Ringkasan Harian', range:'A1:Z200', headers:1 },
+  // Traffic harian CS Toko (sheet yang sama dengan app Performance CS Toko):
+  // V = Chat New Leads, Y = Chat Existing Leads, AD = Leads Offline.
+  // Range dilebarin sampai AD (kolom 30) dan 400 baris — dipakai Closing Rate = Jumlah Nota ÷ Traffic.
+  traffic: { id:'1Z3kXM4e4Ic6YUhhYzB3mrlSwXAbrYqJedgNDsbNtmuk', sheet:'Ringkasan Harian', range:'A1:AD400', headers:1 },
+};
+
+var CACHE_KEY = 'exec_dash_v27';
+var CACHE_TTL = 5 * 60 * 1000; // 5 menit
+function todayKey(){var n=new Date();return n.getFullYear()+'-'+(n.getMonth()+1)+'-'+n.getDate();}
+
+// ── STORAGE ──────────────────────────────────────────
+var MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+
+function lsGet(k,def){try{var v=localStorage.getItem(k);return v!==null?JSON.parse(v):def;}catch(e){return def;}}
+function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+
+
+// ── UTILS ─────────────────────────────────────────────
+var fmt  = function(n){ return 'Rp '+Math.round(n||0).toLocaleString('id-ID'); };
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+var fmtS = function(n){ n=Math.round(n||0); if(n>=1e9)return'Rp '+(n/1e9).toFixed(1)+' M'; if(n>=1e6)return'Rp '+(n/1e6).toFixed(1)+' jt'; if(n>=1e3)return'Rp '+(n/1e3).toFixed(0)+' rb'; return'Rp '+n; };
+var pct  = function(a,b){ return b>0?+(a/b*100).toFixed(1):0; };
+var esc  = function(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); };
+var nowYM = function(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'); };
+var ymLabel = function(ym){ var p=ym.split('-'); return (MONTHS_ID[+p[1]-1]||p[1])+' '+p[0]; };
+
+// ── GVIZ JSONP ────────────────────────────────────────
+function gviz(cfg){
+  return new Promise(function(resolve,reject){
+    var cb='_exec_'+Date.now()+'_'+Math.floor(Math.random()*9999);
+    var sc=document.createElement('script'), done=false;
+    var t=setTimeout(function(){if(done)return;done=true;cleanup();reject(new Error('Timeout: '+cfg.sheet));},12000);
+    window[cb]=function(d){
+      if(done)return;done=true;cleanup();
+      if(d.status==='error'){reject(new Error('Sheet error: '+cfg.sheet));return;}
+      if(!d.table){reject(new Error('No table: '+cfg.sheet));return;}
+      resolve(d.table);
+    };
+    sc.onerror=function(){if(done)return;done=true;cleanup();reject(new Error('Script error: '+cfg.sheet));};
+    function cleanup(){clearTimeout(t);try{delete window[cb];}catch(e){window[cb]=undefined;}if(sc.parentNode)sc.parentNode.removeChild(sc);}
+    var url='https://docs.google.com/spreadsheets/d/'+cfg.id+'/gviz/tq?tqx=reqId:'+Date.now()+';out:json;responseHandler:'+cb
+      +(cfg.gid!==undefined?'&gid='+cfg.gid:'&sheet='+encodeURIComponent(cfg.sheet))
+      +(cfg.tq?'&tq='+encodeURIComponent(cfg.tq):(cfg.range?'&range='+encodeURIComponent(cfg.range):''))
+      +'&headers='+(cfg.headers||0)
+      +'&cb='+Date.now();
+    document.head.appendChild(sc);
+    sc.src=url;
+  });
+}
+
+function parseGvizDate(v){
+  if(!v)return null;
+  var m=String(v).match(/Date\((\d+),(\d+),(\d+)\)/);
+  if(m)return new Date(+m[1],+m[2],+m[3]);
+  var d=new Date(v);return isNaN(d)?null:d;
+}
+
+function parseDataPelanggan(table){
+  // A=Tanggal, E=JUMLAH omzet, I=JUMLAH nota (Umum+Tukang+Proyek),
+  // J=Nota Online, K=Nota Offline. Dibaca LANGSUNG per index kolom, bukan
+  // lewat label header — karena header sheet ini ada yang kembar
+  // (JUMLAH muncul di E dan I, UMUM/TUKANG/PROYEK dua kali) dan lewat label
+  // nilainya saling timpa.
+  // Handle Date object asli ATAU teks "DD/MM/YYYY" ATAU "Date(y,m,d)".
+  var cols=table.cols||[];
+  function raw(r,i){var c=r.c?r.c[i]:null;return (!c||c.v===null||c.v===undefined)?'':c.v;}
+  var result=[];
+  var seen={}, stop=false;
+  (table.rows||[]).forEach(function(row){
+    if(stop) return;
+    var dateVal=raw(row,0);
+    // Range A126:K200 memuat tabel LAIN di bawah blok ini (Data Penjualan Harian
+    // per Channel Sales) yang kolom A-nya juga tanggal. Blok yang dimaksud
+    // BERHENTI di baris TOTAL — semua sesudahnya diabaikan.
+    if(typeof dateVal==='string'&&/^\s*TOTAL\b/i.test(dateVal)){ if(result.length) stop=true; return; }
+    var tp=cols[0]&&cols[0].type;
+    if((tp==='date'||tp==='datetime')&&dateVal) dateVal=parseGvizDate(dateVal);
+    var dv=null;
+    if(dateVal instanceof Date) dv=dateVal;
+    else if(dateVal){
+      var s=String(dateVal).trim();
+      var mRaw=s.match(/^Date\((\d+),(\d+),(\d+)\)/);
+      if(mRaw){ dv=new Date(+mRaw[1],+mRaw[2],+mRaw[3]); }
+      else{
+        var m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if(m) dv=new Date(+m[3],+m[2]-1,+m[1]);
+        else{ var d2=new Date(s); if(!isNaN(d2)) dv=d2; }
+      }
+    }
+    if(!dv||isNaN(dv)) return;
+    var dk=dv.getFullYear()+'-'+dv.getMonth()+'-'+dv.getDate();
+    if(seen[dk]) return; // pengaman: satu tanggal hanya sekali
+    var jumlah=parseNumStr(raw(row,4)||0);
+    var nota=parseNumStr(raw(row,8)||0);
+    var notaOnline=parseNumStr(raw(row,9)||0);
+    var notaOffline=parseNumStr(raw(row,10)||0);
+    if(jumlah===0&&notaOnline===0&&notaOffline===0&&nota===0) return; // baris belum keisi, skip
+    seen[dk]=1;
+    result.push({date:dv,jumlah:jumlah,nota:nota,notaOnline:notaOnline,notaOffline:notaOffline});
+  });
+  console.log('[Data Pelanggan] baris valid ditemukan:',result.length,'| 3 contoh pertama:',result.slice(0,3));
+  return result.sort(function(a,b){return a.date-b.date;});
+}
+
+// ── TRAFFIC HARIAN (CS Toko · Ringkasan Harian) ──────────
+// Traffic = Chat New Leads (V) + Chat Existing Leads (Y) + Leads Offline (AD).
+// Kolom dicari lewat label header; kalau label gak kebaca, pakai posisi tetap.
+// Disimpen sebagai teks (key 'YYYY-MM-DD') — bukan Date — biar aman lewat cache.
+function parseTrafficHarian(table){
+  var cols=table.cols||[];
+  function lab(i){return String((cols[i]&&(cols[i].label||cols[i].id))||'').trim().toLowerCase();}
+  function find(label,fb){for(var i=0;i<cols.length;i++){if(lab(i)===label)return i;}return fb;}
+  var iD=find('tanggal',1), iV=find('chat new leads',21), iY=find('chat existing leads',24), iAD=find('leads offline',29);
+  function num(r,i){
+    var c=r.c?r.c[i]:null;
+    if(!c||c.v===null||c.v===undefined||c.v==='')return null;
+    var n=parseNumStr(c.v);
+    return isNaN(n)?null:n;
+  }
+  var out=[], seen={};
+  (table.rows||[]).forEach(function(r){
+    var c=r.c?r.c[iD]:null;
+    if(!c||c.v===null||c.v===undefined) return;
+    var s=String(c.v).trim(), m, dv=null;
+    if((m=s.match(/^Date\((\d+),(\d+),(\d+)/))) dv=new Date(+m[1],+m[2],+m[3]);
+    else if((m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) dv=new Date(+m[1],+m[2]-1,+m[3]);
+    else if((m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))) dv=new Date(+m[3],+m[2]-1,+m[1]);
+    if(!dv||isNaN(dv)) return;
+    var mm=String(dv.getMonth()+1).padStart(2,'0');
+    var key=dv.getFullYear()+'-'+mm+'-'+String(dv.getDate()).padStart(2,'0');
+    var v=num(r,iV), y=num(r,iY), ad=num(r,iAD);
+    var rec={ym:dv.getFullYear()+'-'+mm,key:key,v:v,y:y,ad:ad,has:(v!==null||y!==null||ad!==null)};
+    if(seen[key]!==undefined){ if(out[seen[key]].has||!rec.has) return; out[seen[key]]=rec; return; } // 1 tanggal = 1 baris
+    seen[key]=out.length; out.push(rec);
+  });
+  return out;
+}
+
+function parseTable(table){
+  var hdrs=table.cols.map(function(c){return c.label||c.id||'';});
+  var rows=table.rows.map(function(row){
+    var obj={};
+    table.cols.forEach(function(col,i){
+      var lbl=col.label||col.id||'';
+      var cell=row.c?row.c[i]:null;
+      if(!cell||cell.v===null||cell.v===undefined){obj[lbl]='';}
+      else if(col.type==='date'||col.type==='datetime'){obj[lbl]=parseGvizDate(cell.v);obj['_f_'+lbl]=cell.f||'';}
+      else{obj[lbl]=cell.v;}
+    });
+    return obj;
+  });
+  return{hdrs:hdrs,rows:rows};
+}
+
+// ── PARSE SPECIFIC SHEETS ─────────────────────────────
+function parseNumStr(s){
+  if(typeof s==='number')return s;
+  var clean=String(s||'').replace(/[^0-9,.-]/g,'').replace(/\./g,'').replace(',','.');
+  return parseFloat(clean)||0;
+}
+
+function parseForecastBulanan(table){
+  // Cari baris yang nama bulannya cocok sama bulan yang lagi jalan.
+  // A=Bulan, B=Hari, D=Target/Bulan (kolom C dilewatin, itu Target/Hari
+  // yang gak dipake di sini karena kita mau Target/Bulan total-nya).
+  var p=parseTable(table);
+  var cols=p.hdrs;
+  var colA=cols[0]!==undefined?cols[0]:'A';
+  var colB=cols[1]!==undefined?cols[1]:'B';
+  var colD=cols[3]!==undefined?cols[3]:'D';
+
+  var currentMonthName=MONTHS_ID[new Date().getMonth()];
+  var result={hari:0,target_bulan:0,found:false};
+  p.rows.forEach(function(r){
+    var bulanText=String(r[colA]||'').trim();
+    if(bulanText.toLowerCase()===currentMonthName.toLowerCase()){
+      result.hari=parseNumStr(r[colB]||0);
+      result.target_bulan=parseNumStr(r[colD]||0);
+      result.found=true;
+    }
+  });
+  console.log('[Forecast Bulanan] cari baris bulan "'+currentMonthName+'":',result);
+  return result;
+}
+
+function parseKesimpulanSource(table){
+  var p=parseTable(table);
+  var cols=p.hdrs;
+  var colA=cols[0]!==undefined?cols[0]:'A';
+  var colB=cols[1]!==undefined?cols[1]:'B';
+  var colC=cols[2]!==undefined?cols[2]:'C';
+  var colD=cols[3]!==undefined?cols[3]:'D';
+
+  // Log JELAS: index array vs isi kolom A, B, C — buat verifikasi
+  // posisi tiap cell kalau angka di dashboard ada yang meleset.
+  console.log('[Kesimpulan] === DIAGNOSTIK MENTAH ===');
+  p.rows.forEach(function(r,i){
+    console.log('  index['+i+'] → A: "'+(r[colA]!==undefined?r[colA]:'')+'" | B: "'+(r[colB]!==undefined?r[colB]:'')+'" | C: "'+(r[colC]!==undefined?r[colC]:'')+'" | D: "'+(r[colD]!==undefined?r[colD]:'')+'"');
+  });
+
+  // gviz melompati baris kosong, jadi index array != nomor baris sheet.
+  // Offset dasar -2 (terbukti buat B3/B8). B23 terbukti butuh -4 total
+  // (extraOffset 2). B24/B26/C25/C26 DIASUMSIKAN sama (-4) — belum
+  // terbukti, cocokkan angkanya dengan sheet.
+  function cell(col,rowNum,extraOffset){
+    var idx=rowNum-2-(extraOffset||0);
+    return p.rows[idx]?p.rows[idx][col]:'';
+  }
+  function getNum(col,rowNum,extra){ return parseNumStr(cell(col,rowNum,extra)||0); }
+  function getNumRaw(col,rowNum,extra){ var v=cell(col,rowNum,extra); if(typeof v==='number')return v; var n=parseFloat(String(v||'').replace(',','.')); return isNaN(n)?0:n; }
+  function getTxt(col,rowNum,extra){ var v=cell(col,rowNum,extra); return (v===undefined||v===null)?'':String(v).trim(); }
+  var result={
+    hari_kerja: getNum(colB,21,2) || getNum(colB,3),
+    hari_kerja_b3: getNum(colB,3),
+    aov: getNum(colB,8),
+    deal_sales: getNum(colB,23,2),
+    target_omzet: getNum(colB,24,2),
+    jumlah_nota: getNum(colB,26,2),
+    nota_ideal_c26: getNumRaw(colC,26,2),
+    ideal_aov: getNum(colC,25,2),
+  };
+  console.log('[Kesimpulan] Dipakai:',result,'| Hari Kerja D24='+result.hari_kerja+' (kalau 0 → fallback B3='+result.hari_kerja_b3+')');
+  return result;
+}
+
+function parseReportNow(table){
+  // A=label (HARI KERJA/OMSET REAL/DEAL SALES/FORECAST), B=Total bulan berjalan
+  // Kolom D di baris FORECAST = "Hari Aktif" (total hari kerja SEBULAN,
+  // beda dari HARI KERJA yang itu hari yang SUDAH berlalu).
+  var p=parseTable(table);
+  var map={};
+  var hariAktif=0;
+  p.rows.forEach(function(r){
+    var label=String(r['A']||'').trim().toUpperCase();
+    var val=parseNumStr(r['B']||0);
+    if(label)map[label]=val;
+    if(label==='FORECAST'){ hariAktif=parseNumStr(r['D']||0); }
+  });
+  return{
+    hari_kerja: map['HARI KERJA']||0,
+    omset_real: (map['OMSET REAL']||map['OMZET REAL'])||0,
+    deal_sales: map['DEAL SALES']||0,
+    forecast:   map['FORECAST']||0,
+    hari_aktif: hariAktif,
+  };
+}
+
+// Angka format campur (Indonesia "8.000.000,00" / Inggris "8,000,000.00" / "Rp 40.838.000")
+function parseAnyNum(v){
+  if(typeof v==='number')return v;
+  var s=String(v==null?'':v).replace(/[^0-9.,-]/g,'');
+  if(!s||s==='-')return 0;
+  var lc=s.lastIndexOf(','), ld=s.lastIndexOf('.');
+  if(lc>=0&&ld>=0){
+    var dec=lc>ld?',':'.', oth=dec===','?'.':',';
+    s=s.split(oth).join('').replace(dec,'.');
+  } else if(lc>=0||ld>=0){
+    var sep=lc>=0?',':'.';
+    var cnt=s.split(sep).length-1;
+    if(cnt>1||/^-?\d{1,3}[.,]\d{3}$/.test(s)) s=s.split(sep).join('');
+    else s=s.replace(sep,'.');
+  }
+  return parseFloat(s)||0;
+}
+function cellVal(c){ return (!c||c.v===null||c.v===undefined)?'':c.v; }
+
+// Tabel akun: cari kolom bulan (baris yang memuat JANUARI & bulan itu),
+// lalu baris akun by kode. Kolom bulan = Realisasi, kolom sesudahnya = Forecast.
+function parseBiayaIklanAkun(table,kode){
+  // Range dikunci ke 1 baris (toko = baris 25, proyek = baris 35), kolom A:AB.
+  // Kolom D = Jan Realisasi, E = Jan Forecast, F = Feb Realisasi, dst:
+  // Realisasi bulan m (1-12) = index 3+2*(m-1); Oktober = V. Forecast = kolom sesudahnya (W).
+  var ymNow=nowYM(), m=parseInt(ymNow.split('-')[1],10);
+  var ci=3+2*(m-1);
+  var arr=[];
+  var rows=table.rows||[];
+  if(rows.length){
+    arr=(rows[0].c||[]).map(function(c){return (!c||c.v===null||c.v===undefined)?(c&&c.f?c.f:''):c.v;});
+  }
+  // gviz kadang menjadikan baris tunggal sbg header -> ambil dari cols[].label
+  if(!arr.some(function(x){return x!=='';})){
+    arr=(table.cols||[]).map(function(c){return c.label||'';});
+  }
+  var code=String(arr[1]==null?'':arr[1]).trim();
+  var real=parseAnyNum(arr[ci]), fc=parseAnyNum(arr[ci+1]);
+  console.log('[Biaya Iklan '+kode+'] kode di sheet=',code,'| real=',arr[ci],'| fc=',arr[ci+1],'| len=',arr.length);
+  var yr=ymNow.split('-')[0], byYm={};
+  for(var mm=1;mm<=12;mm++){ var rv=parseAnyNum(arr[3+2*(mm-1)]); if(rv>0) byYm[yr+'-'+String(mm).padStart(2,'0')]=rv; }
+  return {ym:ymNow,real:real,fc:fc,found:real>0||fc>0,codeOk:code===kode,byYm:byYm};
+}
+
+// Kumasindo — cari baris bulan berjalan by NAMA BULAN
+function parseKumasindoDb(table){
+  var ymNow=nowYM(), NAME=MONTHS_ID[parseInt(ymNow.split('-')[1],10)-1].toUpperCase();
+  var matrix=(table.rows||[]).map(function(r){return (r.c||[]).map(cellVal);});
+  var hit=null;
+  matrix.forEach(function(r){ if(!hit&&String(r[0]).trim().toUpperCase()===NAME) hit=r; });
+  console.log('[Kumasindo] baris',NAME,'=',hit);
+  if(!hit) return {ym:ymNow,found:false,potensi:0,terlaksana:0,target:0};
+  return {ym:ymNow,found:true,potensi:parseAnyNum(hit[1]),terlaksana:parseAnyNum(hit[2]),target:parseAnyNum(hit[3])};
+}
+
+function parsePivotTx(table){
+  // Col D (idx 0) = Tanggal, Col E (idx 1) = Jumlah Transaksi/Nota harian
+  var p=parseTable(table);
+  var result=[];
+  p.rows.forEach(function(r){
+    var cols=p.hdrs;
+    var a=r[cols[0]]; // D = tanggal
+    var b=parseNumStr(r[cols[1]]||0); // E = jumlah nota
+    if(!a&&!b)return;
+    var dv=null;
+    if(a instanceof Date)dv=a;
+    else if(a){var d=new Date(String(a));if(!isNaN(d))dv=d;}
+    result.push({date:dv,label:String(a||''),count:b});
+  });
+  return result;
+}
+
+function parsePivotOmzet(table){
+  // Col J (idx 0 in this range) = Tanggal, Col K (idx 1) = Omzet harian
+  var p=parseTable(table);
+  var result=[];
+  p.rows.forEach(function(r){
+    var cols=p.hdrs;
+    var a=r[cols[0]]; // J = tanggal
+    var b=parseNumStr(r[cols[1]]||0); // K = omzet
+    if(!a&&!b)return;
+    var dv=null;
+    if(a instanceof Date)dv=a;
+    else if(a){var d=new Date(String(a));if(!isNaN(d))dv=d;}
+    result.push({date:dv,label:String(a||''),val:b});
+  });
+  return result;
+}
+
+function parseLeads(table){
+  // col G (idx 6) = Kategori Online/Offline, col I (idx 8) = Beli/Tanya,
+  // col K (idx 10) = Follow Up/Arsip, col F (idx 5) = date.
+  // byMonth SEKARANG cuma ngitung yang Online (buat Closing Rate Online
+  // di TDK, sesuai instruksi) — Offline TETEP dihitung terpisah
+  // (byMonthOffline) biar siap dipakai pas Closing Rate Offline resmi
+  // ditambahin nanti, TAPI gak dipakai/ditampilin di mana pun sekarang.
+  var p=parseTable(table);
+  var cols=p.hdrs;
+  var total=p.rows.filter(function(r){
+    // Filter out completely empty rows
+    return cols.some(function(c){return r[c]!=='';});
+  });
+  var byMonth={};
+  var byMonthOffline={};
+  total.forEach(function(r){
+    var d=r[cols[5]];
+    var ym='unknown';
+    if(d instanceof Date){ym=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+    var kategori=String(r[cols[6]]||'').toLowerCase().trim();
+    var isOffline=kategori.includes('offline');
+    var target=isOffline?byMonthOffline:byMonth;
+    if(!target[ym])target[ym]={total:0,beli:0,tanya:0,ttb:0,follow_up:0,arsip:0};
+    var m=target[ym];
+    m.total++;
+    var si=String(r[cols[8]]||'').toLowerCase().trim();
+    var sk=String(r[cols[10]]||'').toLowerCase().trim();
+    if(si.includes('beli'))m.beli++;
+    else if(si.includes('tanya'))m.tanya++;
+    else m.ttb++;
+    if(sk.includes('follow')||/^fu$/.test(sk))m.follow_up++;
+    else if(sk.includes('arsip'))m.arsip++;
+  });
+  console.log('[Leads TDK] Kolom G (kategori) — contoh 5 baris pertama:',total.slice(0,5).map(function(r){return r[cols[6]];}),'| Online bulan ini akan dihitung dari sini.');
+  return{byMonth:byMonth,byMonthOffline:byMonthOffline,total:total.length,cols:cols};
+}
+
+// ── STATE ────────────────────────────────────────────
+var D={
+  report_now:{},   // current month KPIs (REPORT V.2: Omset Real, Forecast, Hari Kerja, Deal Sales)
+  kesimpulan:{hari_kerja:0,hari_kerja_b3:0,jumlah_nota:0,aov:0,deal_sales:0,target_omzet:0,nota_ideal_c26:0,ideal_aov:0}, // sheet KESIMPULAN: B21 (hari kerja, fallback B3), B8, B23, B24, B26, C25, C26
+  forecast_bulanan:{hari:0,target_bulan:0,found:false}, // Target Perusahaan resmi per bulan (tabel FORECAST)
+  jasa_deal:null, // {ym,found,deals} Closing Deal bulan berjalan (Performa Bulanan kol D)
+  jasa_lead:null, // {ym,ok,total,err} Lead Masuk bulan berjalan (Apps Script Leads Jasa)
+  jasa:[], // [{ym,cat}] baris survey CS (Data Deals Survey), semua bulan, ringkas
+  data_pelanggan:[], // Data Harian Pelanggan (REPORT V.2 A126:E200) — kolom JUMLAH, dipakai Tren Harian & Per Pekan
+  ads:{toko:{real:0,fc:0,ym:'',found:false},proyek:{real:0,fc:0,ym:'',found:false}}, // biaya iklan (tab toko/proyek)
+  km:{found:false,potensi:0,terlaksana:0,target:0}, // Kumasindo (Database Dashboard)
+  pivot_tx:[],     // daily transaction count (col D=date, E=count)
+  pivot_omzet:[],  // daily omzet (col J=date, K=omzet) — dipakai Tren Harian
+  leads:{},        // leads analysis — dipakai Tren Harian (Distribusi Leads)
+  harian:[],       // ringkasan harian
+  traffic:[],      // [{ym,key,v,y,ad,has}] Traffic harian CS (Chat New + Existing + Offline) — buat Closing Rate
+  traffic_err:'',
+  loaded:false,
+  error:null,
+  lastUpdate:null,
+};
+var SEL_MONTH=nowYM();
+var CHART_DAILY=null, CHART_LEADS=null, CHART_LEADS_2=null; // kept for reference only
+
+// ── LOAD DATA ─────────────────────────────────────────
+function loadData(force){
+  showBanner('loading','Mengambil data dari 4 Google Sheets...');
+  document.getElementById('btn-refresh').classList.add('spin');
+
+  if(!force){
+    var cached=lsGet(CACHE_KEY,null);
+    if(cached&&cached.day===todayKey()&&Date.now()-cached.ts<CACHE_TTL){
+      D=cached.data;D.loaded=true;D._src='cache';D._ts=cached.ts;
+      document.getElementById('btn-refresh').classList.remove('spin');
+      renderAll();renderSrcInfo();
+      showBanner('ok','Data dari cache · Terakhir: '+new Date(cached.ts).toLocaleString('id-ID'));
+      return;
+    }
+  }
+
+  Promise.allSettled([
+    gviz(SHEETS.report_now).then(parseReportNow).then(function(v){D.report_now=v;}),
+    gviz(SHEETS.kesimpulan_source).then(parseKesimpulanSource).then(function(v){D.kesimpulan=v;}).catch(function(err){console.error('[Kesimpulan] GAGAL:',err);D.kesimpulan={hari_kerja:0,hari_kerja_b3:0,jumlah_nota:0,aov:0,deal_sales:0,target_omzet:0,nota_ideal_c26:0,ideal_aov:0};}),
+    gviz(SHEETS.forecast_bulanan).then(parseForecastBulanan).then(function(v){D.forecast_bulanan=v;}).catch(function(err){console.error('[Forecast Bulanan] GAGAL:',err);D.forecast_bulanan={hari:0,target_bulan:0,found:false};}),
+    gviz(SHEETS.data_pelanggan).then(parseDataPelanggan).then(function(v){D.data_pelanggan=v;}).catch(function(err){console.error('[Data Pelanggan] GAGAL:',err);D.data_pelanggan=[];}),
+    gviz(SHEETS.ads_toko).then(function(t){return parseBiayaIklanAkun(t,'06.1107');}).then(function(v){D.ads.toko=v;}).catch(function(err){console.error('[Iklan Toko] GAGAL:',err);}),
+    gviz(SHEETS.ads_proyek).then(function(t){return parseBiayaIklanAkun(t,'06.1301');}).then(function(v){D.ads.proyek=v;}).catch(function(err){console.error('[Iklan Proyek] GAGAL:',err);}),
+    gviz(SHEETS.km_db).then(parseKumasindoDb).then(function(v){D.km=v;}).catch(function(err){console.error('[Kumasindo] GAGAL:',err);}),
+    gviz(SHEETS.jasa_survey).then(parseJasaSurvey).then(function(v){D.jasa=v;D.jasa_err='';}).catch(function(err){console.error('[Jasa Survey] GAGAL:',err);D.jasa=[];D.jasa_err=String(err&&err.message||err);}),
+    gviz(SHEETS.jasa_deal).then(parseJasaDeal).then(function(v){D.jasa_deal=v;}).catch(function(err){console.error('[Jasa Deal] GAGAL:',err);D.jasa_deal={ym:nowYM(),found:false,deals:0,err:String(err&&err.message||err)};}),
+    fetchJasaLeads().then(function(v){D.jasa_lead=v;}).catch(function(err){console.error('[Jasa Lead] GAGAL:',err);D.jasa_lead={ym:nowYM(),ok:false,total:0,err:String(err&&err.message||err)};}),
+    gviz(SHEETS.pivot_tx).then(parsePivotTx).then(function(v){D.pivot_tx=v;}),
+    gviz(SHEETS.pivot_omzet).then(parsePivotOmzet).then(function(v){D.pivot_omzet=v;}),
+    gviz(SHEETS.leads).then(parseLeads).then(function(v){D.leads=v;}),
+    gviz(SHEETS.harian).then(parseTable).then(function(v){D.harian=v.rows||[];}).catch(function(){}),
+    gviz(SHEETS.traffic).then(parseTrafficHarian).then(function(v){D.traffic=v;D.traffic_err='';}).catch(function(err){console.error('[Traffic CS] GAGAL:',err);D.traffic=[];D.traffic_err=String(err&&err.message||err);}),
+  ]).then(function(results){
+    var errors=results.filter(function(r){return r.status==='rejected';});
+    D.loaded=true;D.lastUpdate=new Date();
+    D._src='live';D._ts=Date.now();
+    lsSet(CACHE_KEY,{ts:Date.now(),day:todayKey(),data:JSON.parse(JSON.stringify(D,function(k,v){return v instanceof Date?v.toISOString():v;}))});
+    document.getElementById('btn-refresh').classList.remove('spin');
+    document.getElementById('update-badge').textContent='Update: '+D.lastUpdate.toLocaleTimeString('id-ID');
+    if(errors.length){showBanner('warn','⚠️ '+errors.length+' sumber data gagal dimuat. Menampilkan data yang tersedia.');}
+    else{showBanner('ok','✅ Semua data berhasil dimuat');}
+    renderAll();renderSrcInfo();
+  });
+}
+
+// ── BANNER ────────────────────────────────────────────
+function renderSrcInfo(){
+  var el=document.getElementById('src-info');
+  if(!el){var b=document.getElementById('status-banner');b.insertAdjacentHTML('afterend','<div id="src-info" style="font-size:10.5px;color:#6B7280;padding:4px 16px;text-align:right"></div>');el=document.getElementById('src-info');}
+  var k=D.kesimpulan||{};
+  var t=D._ts?new Date(D._ts).toLocaleTimeString('id-ID'):'—';
+  el.textContent='Diambil '+t+' ('+(D._src==='cache'?'CACHE':'langsung dari sheet')+') · KESIMPULAN: Hari '+(k.hari_kerja||0)+' · Deal '+fmt(k.deal_sales||0)+' · Target '+fmt(k.target_omzet||0);
+}
+function showBanner(type,msg){
+  var el=document.getElementById('status-banner');
+  el.className='status-banner '+type;
+  el.innerHTML=(type==='loading'?'<div class="loader-spin"></div>':type==='ok'?'✅':type==='warn'?'⚠️':'❌')+'<span>'+esc(msg)+'</span>';
+  el.style.display='flex';
+  if(type==='ok')setTimeout(function(){el.style.display='none';},4000);
+}
+
+// ── KPI CARD BUILDER ─────────────────────────────────
+function kpiCard(ico,lbl,val,sub,delta,prog,colorClass,sub2){
+  var pc=colorClass||'';
+  var h='<div class="kpi-card '+(pc)+'">'
+    +'<span class="kpi-ico">'+ico+'</span>'
+    +'<span class="kpi-lbl">'+lbl+'</span>'
+    +'<span class="kpi-val">'+esc(String(val))+'</span>';
+  if(sub)h+='<span class="kpi-sub">'+esc(String(sub))+'</span>';
+  if(sub2)h+='<span class="kpi-sub" style="margin-top:2px">'+esc(String(sub2))+'</span>';
+  if(delta){var dcls=delta.startsWith('+')&&!delta.includes('—')?'up':delta.startsWith('-')?'dn':'neu';h+='<span class="kpi-delta '+dcls+'">'+esc(delta)+'</span>';}
+  if(prog!=null){var pv=Math.min(100,Math.max(0,+prog));var pc2=pv>=100?'#16A34A':pv>=80?'#F5C518':'#DC2626';h+='<div class="kpi-prog"><div class="kpi-prog-fill" style="width:'+pv+'%;background:'+pc2+'"></div></div>';}
+  h+='</div>';
+  return h;
+}
+
+// ── GET DATA FOR SELECTED MONTH ───────────────────────
+function getMonthData(ym){
+  var isCurrentMonth=ym===nowYM();
+  // Target Omzet, Real Omzet, Deal Sales, Hari Kerja SEKARANG dari REPORT
+  // V.2 — sheet ini cuma nyediain snapshot BULAN BERJALAN, gak ada data
+  // historis bulan lain lagi (sesuai keputusan: real bulan ini saja).
+  var rn = isCurrentMonth ? (D.report_now||{}) : {};
+  // Biaya Iklan dari sheet OMZET (kolom F), dicocokin by Tahun+Bulan — sheet
+  // ini PUNYA histori per tahun/bulan, jadi tetap bisa kematch walau ym
+  // bukan bulan berjalan (walau di app ini praktiknya selalu current month).
+  var adsToko = (D.ads&&D.ads.toko&&D.ads.toko.ym===ym)?D.ads.toko:{real:0,fc:0};
+
+  var target     = D.kesimpulan.target_omzet || rn.forecast || 0;
+  var omset_real = rn.omset_real || 0;
+  var deal_sales = D.kesimpulan.deal_sales || 0;
+  var hari_kerja = D.kesimpulan.hari_kerja || D.kesimpulan.hari_kerja_b3 || rn.hari_kerja || 0;
+  var hari_aktif = rn.hari_aktif || 0;
+  var actual_spend = adsToko.real || 0;
+  var ads_forecast = adsToko.fc || 0;
+  var forecast   = rn.forecast || 0;
+
+  // Leads for selected month — TIDAK DIUBAH, masih dipakai Tren Harian
+  // (Distribusi Leads) & Cost per Lead & Diagnosa Otomatis.
+  var leadM=D.leads&&D.leads.byMonth?D.leads.byMonth[ym]||{total:0,beli:0,tanya:0,ttb:0,follow_up:0,arsip:0}:{total:0,beli:0,tanya:0,ttb:0,follow_up:0,arsip:0};
+
+  // Filter PIVOT data for selected month — TIDAK DIUBAH
+  var filterByYM=function(arr){
+    return arr.filter(function(r){
+      if(!r.date)return false;
+      var d=r.date instanceof Date?r.date:new Date(r.date);
+      if(isNaN(d))return false;
+      return(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))===ym;
+    });
+  };
+  var pivot_tx_month=filterByYM(D.pivot_tx||[]);
+  var pivot_month=filterByYM(D.pivot_omzet||[]);
+
+  var transaksi=pivot_tx_month.reduce(function(s,r){return s+(r.count||0);},0);
+  var omzet_pivot_total=pivot_month.reduce(function(s,r){return s+(r.val||0);},0);
+  var aov = omset_real>0&&transaksi>0 ? Math.round(omset_real/transaksi) : 0;
+
+  // ── Jumlah Nota & AOV buat CARD — diambil LANGSUNG dari sheet
+  // KESIMPULAN (B7/B8), BUKAN dari hitungan pivot_tx di atas. Dipisah
+  // biar transaksi/aov yang lama (dipakai closing_rate & Diagnosa
+  // Otomatis di bawah) TETAP JALAN seperti biasa, gak kesenggol.
+  var jumlah_nota_card = D.kesimpulan.jumlah_nota || 0;
+  var nota_ideal_c26 = Math.ceil(D.kesimpulan.nota_ideal_c26 || 0);
+  var ideal_aov_card = D.kesimpulan.ideal_aov || 0;
+  var aov_card = D.kesimpulan.aov || 0;
+
+  // ── IDEAL AOV — kalau kecepatan transaksi (dari KESIMPULAN B7)
+  // sekarang terus sampai akhir bulan, rata-rata tiap transaksi harus
+  // berapa biar target kecapai? ──
+  var proyeksi_transaksi = hari_kerja>0 ? Math.round(jumlah_nota_card/hari_kerja*hari_aktif) : 0;
+  var ideal_aov = proyeksi_transaksi>0 ? Math.round(target/proyeksi_transaksi) : 0;
+
+  // ── PROYEKSI AKHIR BULAN — kalau kecepatan omzet/deal harian
+  // sekarang terus dipertahanin sampai akhir bulan. Dikali 95% sebagai
+  // toleransi keterlambatan pembayaran (bukan semua Deal langsung cair
+  // tepat waktu).
+  var proyeksi_omzet = hari_kerja>0 ? Math.round(omset_real/hari_kerja*hari_aktif*0.95) : 0;
+  var proyeksi_deal = hari_kerja>0 ? Math.round(deal_sales/hari_kerja*hari_aktif*0.95) : 0;
+
+  // ── POSISI VS TARGET PERUSAHAAN — pakai Target & Hari Kerja dari
+  // tabel FORECAST resmi (ditetapin manajemen), BUKAN dari REPORT V.2.
+  // Section "Target vs Realisasi Omzet" yang lama TIDAK diubah — ini
+  // lapisan pembanding TERPISAH, konsisten satu sumber (target DAN
+  // hari-nya sama-sama dari tabel FORECAST ini).
+  // Posisi Sekarang & Posisi Proyeksi SEKARANG berbasis DEAL SALES
+  // (bukan Omzet Real), konsisten sama keputusan Section 1.
+  var target_perusahaan = D.forecast_bulanan.target_bulan || 0;
+  var hari_aktif_perusahaan = D.forecast_bulanan.hari || 0;
+  var posisi_sekarang_pct = pct(deal_sales, target_perusahaan);
+  var proyeksi_omzet_perusahaan = hari_kerja>0 ? Math.round(omset_real/hari_kerja*hari_aktif_perusahaan) : 0;
+  // Proyeksi Deal Sales vs Target Perusahaan — dikali 95% juga (sama
+  // toleransi kayak Section Proyeksi Akhir Bulan), dipakai bareng buat
+  // card "Posisi Proyeksi" DAN "Kesimpulan & Opsi Tindakan" biar 1
+  // sumber kebenaran, gak dobel angka beda-beda.
+  var proyeksi_deal_perusahaan = hari_kerja>0 ? Math.round(deal_sales/hari_kerja*hari_aktif_perusahaan*0.95) : 0;
+  var posisi_proyeksi_deal_pct = pct(proyeksi_deal_perusahaan, target_perusahaan);
+  var posisi_proyeksi_pct = pct(proyeksi_omzet_perusahaan, target_perusahaan);
+  var proyeksi_transaksi_perusahaan = hari_kerja>0 ? Math.round(jumlah_nota_card/hari_kerja*hari_aktif_perusahaan) : 0;
+
+  // ── NOTA IDEAL SEJAUH INI — kebalikan dari Ideal AOV: "kalau AOV
+  // tetep segini, harusnya UDAH ADA berapa nota sejauh hari yang
+  // berlalu?" (bukan proyeksi akhir bulan, tapi pace-check SEKARANG,
+  // biar apple-to-apple sama Jumlah Nota yang juga angka sejauh ini).
+  var total_nota_ideal_sebulan = aov_card>0 ? Math.round(target_perusahaan/aov_card) : 0;
+  var nota_ideal_sejauh_ini = (total_nota_ideal_sebulan>0&&hari_aktif_perusahaan>0) ? Math.round(total_nota_ideal_sebulan*hari_kerja/hari_aktif_perusahaan) : 0;
+  var ideal_aov_perusahaan = proyeksi_transaksi_perusahaan>0 ? Math.round(target_perusahaan/proyeksi_transaksi_perusahaan) : 0;
+
+  // ── TOTAL LEADS MASUK — sekarang pakai jumlah_nota_card (sumber
+  // KESIMPULAN B7, udah terbukti bener) sebagai basis, BUKAN
+  // "transaksi" (dari data PIVOT lama) yang ternyata sering 0/gak
+  // reliable. Ini ngaruh ke closing_rate juga, bukan cuma teks doang.
+  //
+  // UPDATE: offline_tx sekarang pakai DATA BENERAN dicatet (kolom K,
+  // "Nota per Media - Offline"), BUKAN tebakan residual lagi (dulu:
+  // Jumlah Nota - Beli TDK). Kalau data Nota per Media belum ada buat
+  // bulan ini, fallback otomatis balik ke cara lama (residual).
+  var dataPelangganMonth = filterByYM(D.data_pelanggan||[]);
+  var notaOnlineReal = dataPelangganMonth.reduce(function(s,r){return s+(r.notaOnline||0);},0);
+  var notaOfflineReal = dataPelangganMonth.reduce(function(s,r){return s+(r.notaOffline||0);},0);
+  var hasNotaMediaData = dataPelangganMonth.some(function(r){return r.notaOnline||r.notaOffline;});
+
+  // ── CLOSING RATE = Jumlah Nota ÷ Traffic ──
+  // Traffic (CS Toko: V+Y+AD) baru terisi sejak 09/11/2026 (AD lebih belakangan),
+  // sedangkan nota terisi sebulan penuh. Biar apple-to-apple, cuma dihitung HARI
+  // yang punya data di dua sisi (nota harian REPORT kolom I + traffic rekap).
+  // Selama masih ada hari nota yang belum punya traffic -> ditandai DATA SEBAGIAN.
+  function ymdKey(dt){return dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');}
+  var crTrRows=(D.traffic||[]).filter(function(r){return r.ym===ym;});
+  var crNotaDay={};
+  dataPelangganMonth.forEach(function(r){
+    var dt=r.date instanceof Date?r.date:new Date(r.date);
+    if(isNaN(dt)) return;
+    var k=ymdKey(dt); crNotaDay[k]=(crNotaDay[k]||0)+(r.nota||0);
+  });
+  var crTrHas={}; crTrRows.forEach(function(r){ if(r.has) crTrHas[r.key]=1; });
+  var crToday=ymdKey(new Date());
+  // hari nota yang dituntut punya traffic; hari ini dikeluarkan kalau rekap CS-nya belum masuk (rekap ±16:00)
+  var crNotaDays=Object.keys(crNotaDay).filter(function(k){return !(isCurrentMonth&&k===crToday&&!crTrHas[k]);}).length;
+  var crNota=0, crTraffic=0, crDays=0, crAdMiss=0, crFirst=null;
+  crTrRows.forEach(function(r){
+    if(!r.has||crNotaDay[r.key]===undefined) return;
+    crDays++; crNota+=crNotaDay[r.key]; crTraffic+=(r.v||0)+(r.y||0)+(r.ad||0);
+    if(r.ad===null) crAdMiss++;
+    if(!crFirst||r.key<crFirst) crFirst=r.key;
+  });
+  var cr_traffic = crTraffic>0 ? +(crNota/crTraffic*100).toFixed(1) : null;
+  var cr_partial = crDays<crNotaDays;
+
+  var beli_tdk = leadM.beli || 0;
+  var offline_tx = hasNotaMediaData ? notaOfflineReal : Math.max(0, jumlah_nota_card - beli_tdk);
+  var total_leads_masuk = leadM.total + offline_tx;
+
+  var closing_rate = pct(jumlah_nota_card, total_leads_masuk);
+  var cr_online = pct(leadM.beli, leadM.total);
+
+  // ── BELI ONLINE (versi hitungan) — Jumlah Nota dikurangi Nota
+  // Offline, dibagi Leads TDK. Ini pembilang yang LEBIH akurat dari
+  // status "Beli" manual di TDK (yang rawan lupa di-update CS), soalnya
+  // dua-duanya (Nota & Nota Offline) sama-sama data sistem, bukan input
+  // manual. TDK Beli tetap disimpen buat perbandingan/alarm selisih.
+  var beli_online_hitungan = Math.max(0, jumlah_nota_card - offline_tx);
+  var cr_online_hitungan = pct(beli_online_hitungan, leadM.total);
+  var beliOnlineSelisih = Math.abs(beli_online_hitungan - (leadM.beli||0));
+  var cr_offline = offline_tx > 0 ? 100 : 0;
+
+  // ── VALIDASI SILANG — Online+Offline dari tabel Nota per Media,
+  // dicocokin ke Jumlah Nota resmi (KESIMPULAN B7). Kalau beda jauh,
+  // ada channel yang belum kecover di salah satu sumber.
+  var notaMediaTotal = notaOnlineReal + notaOfflineReal;
+  var notaMediaSelisih = hasNotaMediaData ? Math.abs(notaMediaTotal - jumlah_nota_card) : 0;
+  var notaMediaCocok = hasNotaMediaData ? (notaMediaSelisih <= Math.max(2, Math.round(jumlah_nota_card*0.05))) : null;
+  var cpl = actual_spend>0&&total_leads_masuk>0 ? Math.round(actual_spend/total_leads_masuk) : 0;
+  var achievement_pct = pct(omset_real,target);
+  var deal_sales_pct = pct(deal_sales,target);
+  var gap_omzet = target-deal_sales;
+  var roas = actual_spend>0&&deal_sales>0 ? +(deal_sales/actual_spend).toFixed(1) : 0;
+  var target_harian = hari_kerja>0 ? Math.round(target/hari_kerja) : (target>0?Math.round(target/22):0);
+  var mer = roas;
+  // Sisa hari kerja & target harian yang dipercepat — dipakai buat
+  // rekomendasi strategis (bukan dipakai kartu KPI existing, jadi
+  // aman gak ganggu perhitungan target_harian yang lama).
+  var sisa_hari_kerja = Math.max(0, hari_aktif - hari_kerja);
+  var target_harian_sisa = sisa_hari_kerja>0 && gap_omzet>0 ? Math.round(gap_omzet/sisa_hari_kerja) : 0;
+
+  return{ym:ym,target:target,omset_real:omset_real,deal_sales:deal_sales,deal_sales_pct:deal_sales_pct,hari_kerja:hari_kerja,hari_aktif:hari_aktif,
+    sisa_hari_kerja:sisa_hari_kerja,target_harian_sisa:target_harian_sisa,actual_spend:actual_spend,forecast:forecast,
+    achievement_pct:achievement_pct,gap_omzet:gap_omzet,transaksi:transaksi,aov:aov,
+    total_leads_masuk:total_leads_masuk,offline_tx:offline_tx,ads_forecast:ads_forecast,
+    closing_rate:closing_rate,cr_online:cr_online,cr_offline:cr_offline,
+    cr_traffic:cr_traffic,crNota:crNota,crTraffic:crTraffic,crDays:crDays,crNotaDays:crNotaDays,crPartial:cr_partial,crAdMiss:crAdMiss,crFirst:crFirst,crTrafficRows:crTrRows.filter(function(r){return r.has;}).length,crNotaDayCount:Object.keys(crNotaDay).length,
+    hasNotaMediaData:hasNotaMediaData,notaOnlineReal:notaOnlineReal,notaOfflineReal:notaOfflineReal,
+    beli_online_hitungan:beli_online_hitungan,cr_online_hitungan:cr_online_hitungan,beliOnlineSelisih:beliOnlineSelisih,
+    notaMediaTotal:notaMediaTotal,notaMediaSelisih:notaMediaSelisih,notaMediaCocok:notaMediaCocok,
+    cpl:cpl,roas:roas,mer:mer,target_harian:target_harian,
+    ideal_aov:ideal_aov,proyeksi_transaksi:proyeksi_transaksi,
+    jumlah_nota_card:jumlah_nota_card,nota_ideal_c26:nota_ideal_c26,ideal_aov_card:ideal_aov_card,aov_card:aov_card,
+    proyeksi_omzet:proyeksi_omzet,proyeksi_deal:proyeksi_deal,
+    target_perusahaan:target_perusahaan,hari_aktif_perusahaan:hari_aktif_perusahaan,
+    posisi_sekarang_pct:posisi_sekarang_pct,posisi_proyeksi_pct:posisi_proyeksi_pct,
+    proyeksi_omzet_perusahaan:proyeksi_omzet_perusahaan,ideal_aov_perusahaan:ideal_aov_perusahaan,
+    nota_ideal_sejauh_ini:nota_ideal_sejauh_ini,
+    proyeksi_deal_perusahaan:proyeksi_deal_perusahaan,posisi_proyeksi_deal_pct:posisi_proyeksi_deal_pct,
+    proyeksi_transaksi_perusahaan:proyeksi_transaksi_perusahaan,
+    leads:leadM,pivot_tx_month:pivot_tx_month,pivot_omzet_month:pivot_month,isCurrentMonth:isCurrentMonth};
+}
+
+// ── SECTION NOTES ────────────────────────────────────
+function secNote(type,ico,msg){
+  return'<div class="sec-note '+type+'">'
+    +'<span class="sec-note-ico">'+ico+'</span>'
+    +'<span>'+msg+'</span></div>';
+}
+
+function renderSectionNotes(d){
+  var ap=d.achievement_pct, ld=d.leads, lt=ld.total||1;
+  var ttbPct=Math.round(pct(ld.ttb,lt));
+
+  // ── 1. TARGET VS REALISASI ──────────────────────────
+  var n1='';
+  if(ap>=100){
+    n1=secNote('ok','🏆','Target sudah terlampaui '+ap+'% — omzet '+fmt(d.omset_real)+' melebihi target '+fmt(d.target)+' sebesar +'+fmt(Math.abs(d.gap_omzet))+'.');
+  } else if(ap>=80&&d.hari_kerja>0){
+    var hariEstimasi=22-d.hari_kerja;
+    var perHari=hariEstimasi>0?Math.round(d.gap_omzet/hariEstimasi):0;
+    n1=secNote('ok','🎯','Pencapaian '+ap+'% dari target. Sisa gap '+fmt(d.gap_omzet)+'.'+(perHari?' Butuh rata-rata '+fmt(perHari)+'/hari di '+hariEstimasi+' hari tersisa.':''));
+  } else if(ap>=60){
+    n1=secNote('warn','⚠️','Pencapaian baru '+ap+'% — masih tertinggal '+fmt(d.gap_omzet)+' dari target. Omzet real '+fmt(d.omset_real)+' dari target '+fmt(d.target)+'.');
+  } else if(ap>0){
+    n1=secNote('bad','🔴','Pencapaian kritis: '+ap+'%. Gap sebesar '+fmt(d.gap_omzet)+' sangat besar relatif terhadap progress bulan ini.');
+  } else {
+    n1=secNote('info','📊','Data target atau omzet real belum tersedia untuk bulan ini.');
+  }
+
+  // ── 2. TRANSAKSI, LEADS & KONVERSI ─────────────────
+  var n2='';
+  if(!ld.total){
+    n2=secNote('info','📊','Data leads belum termuat dari Database TDK bulan ini.');
+  } else if(d.cr_online>=10&&ttbPct<40){
+    n2=secNote('ok','✅','Rasio Beli TDK '+d.cr_online+'% — di atas benchmark 10%. '+ld.beli+' dari '+ld.total+' leads WA berhasil closing. TTB hanya '+ttbPct+'% — kualitas traffic terjaga.');
+  } else if(ttbPct>=50){
+    n2=secNote('bad','👻',ttbPct+'% leads tidak respons sama sekali (TTB = '+ld.ttb+' dari '+ld.total+'). Rasio Beli TDK '+d.cr_online+'%. Traffic masuk tapi tidak menghasilkan interaksi.');
+  } else if(d.cr_online<5){
+    n2=secNote('warn','📉','Rasio Beli TDK rendah: '+d.cr_online+'%. Dari '+ld.total+' leads WA, hanya '+ld.beli+' yang closing. '+ld.tanya+' leads masih di status Tanya — ada potensi yang belum terkonversi.');
+  } else {
+    n2=secNote('info','📋',''+ld.total+' leads WA bulan ini. Beli: '+ld.beli+' · Tanya: '+ld.tanya+' · TTB: '+ld.ttb+'. Rasio Beli TDK: '+d.cr_online+'%. CR Offline: '+(d.cr_offline?'100%':'—')+'.');
+  }
+
+  // ── 3. BIAYA MARKETING & ROAS ───────────────────────
+  var n3='';
+  if(!d.actual_spend){
+    n3=secNote('info','💡','Biaya iklan bulan ini belum diisi. Masukkan angka di kolom input atas untuk menghitung ROAS dan Cost per Lead secara otomatis.');
+  } else {
+    var rb=roasBand('toko',d.roas), pat=' <br><span style="opacity:.8">'+ROAS_TXT.toko+'. ROAS ini MER (total Deal Sales ÷ total biaya iklan), bukan ROAS Ads Manager.</span>';
+    if(!rb){
+      n3=secNote('info','💡','ROAS belum bisa dihitung: Deal Sales bulan ini belum terbaca.'+pat);
+    } else if(d.roas>=35){
+      n3=secNote('ok','🚀','ROAS '+d.roas+'x — Sangat Sehat. Biaya iklan hanya '+(100/d.roas).toFixed(1).replace('.',',')+'% dari Deal Sales. Ini juga sinyal masih ada ruang menaikkan budget (scale). CPL: '+fmt(d.cpl)+'.'+pat);
+    } else if(d.roas>=25){
+      n3=secNote('ok','✅','ROAS '+d.roas+'x — Aman (batas bawah aman 25x). CPL: '+fmt(d.cpl)+'.'+pat);
+    } else if(d.roas>=22){
+      n3=secNote('warn','⚠️','ROAS '+d.roas+'x — Waspada, mendekati batas Berbahaya 22x. Tahan penambahan budget sampai Deal Sales naik. CPL: '+fmt(d.cpl)+'.'+pat);
+    } else {
+      n3=secNote('bad','❌','ROAS '+d.roas+'x — Berbahaya (di bawah 22x). Spend '+fmt(d.actual_spend)+' untuk Deal Sales '+fmt(d.deal_sales)+'. Kurangi budget atau perbaiki konversi. CPL: '+fmt(d.cpl)+'.'+pat);
+    }
+  }
+
+  // ── 4. TREN HARIAN ──────────────────────────────────
+  var n4='';
+  var pivot=getPelangganMonth(d.ym).map(function(r){return {date:r.date,val:r.jumlah};});
+  if(!pivot.length){
+    n4=secNote('info','📅','Data Omset Pelanggan harian belum tersedia untuk bulan '+ymLabel(d.ym)+'.');
+  } else {
+    var hariMeetTarget=pivot.filter(function(r){return(r.val||0)>=(d.target_harian||0);}).length;
+    var totalHari=pivot.length;
+    var maxDay=pivot.reduce(function(best,r){return(r.val||0)>(best.val||0)?r:best;},pivot[0]);
+    var maxLabel=String(maxDay.date.getDate()).padStart(2,'0')+'/'+String(maxDay.date.getMonth()+1).padStart(2,'0');
+    var pctMeet=Math.round(pct(hariMeetTarget,totalHari));
+    if(pctMeet>=70){
+      n4=secNote('ok','📈',hariMeetTarget+' dari '+totalHari+' hari ('+pctMeet+'%) sudah memenuhi target harian '+fmt(d.target_harian)+'. Hari terbaik: '+maxLabel+' ('+fmt(maxDay.val)+').');
+    } else if(pctMeet>=40){
+      n4=secNote('warn','📊','Hanya '+hariMeetTarget+' dari '+totalHari+' hari ('+pctMeet+'%) yang mencapai target harian '+fmt(d.target_harian)+'. '+(totalHari-hariMeetTarget)+' hari masih di bawah target. Hari terbaik: '+maxLabel+'.');
+    } else {
+      n4=secNote('bad','📉','Hanya '+hariMeetTarget+' dari '+totalHari+' hari ('+pctMeet+'%) yang melampaui target harian. Mayoritas hari masih di bawah '+fmt(d.target_harian)+'/hari.');
+    }
+  }
+
+  document.getElementById('note-chart').innerHTML=n4;
+
+  // ── 5. DONUT Kol I — Intensi Leads ─────────────────
+  var nL1='';
+  if(!ld.total){
+    nL1=secNote('info','📊','Data leads TDK bulan ini belum termuat.');
+  } else {
+    var beliPct=Math.round(pct(ld.beli,lt));
+    var tanyaPct=Math.round(pct(ld.tanya,lt));
+    if(beliPct>=15){
+      nL1=secNote('ok','✅',beliPct+'% leads WA langsung beli ('+ld.beli+' dari '+ld.total+'). '+tanyaPct+'% masih di Tanya — ada '+ld.tanya+' leads yang bisa di-follow up lagi.');
+    } else if(ttbPct>=50){
+      nL1=secNote('bad','👻',ttbPct+'% leads tidak pernah respons (TTB = '+ld.ttb+'). Ini bisa berarti audience tidak relevan atau CS terlambat balas. Hanya '+beliPct+'% yang closing.');
+    } else if(tanyaPct>=40){
+      nL1=secNote('warn','💬',tanyaPct+'% leads masih di status Tanya ('+ld.tanya+' leads). Segmen ini punya intent tapi belum closing. Prioritaskan follow-up ke kelompok ini.');
+    } else {
+      nL1=secNote('info','📋','Beli: '+ld.beli+' ('+beliPct+'%) · Tanya: '+ld.tanya+' ('+tanyaPct+'%) · TTB: '+ld.ttb+' ('+ttbPct+'%).');
+    }
+  }
+
+  // ── 6. DONUT Kol K — Aksi CS ────────────────────────
+  var nL2='';
+  var kolKBeli=ld.beli||0;
+  var kolKTotal=(ld.follow_up||0)+(ld.arsip||0)+kolKBeli||1;
+  var fuPct=Math.round(pct(ld.follow_up,kolKTotal));
+  var arsipPct=Math.round(pct(ld.arsip,kolKTotal));
+  var closePct=Math.round(pct(kolKBeli,kolKTotal));
+  if(!ld.total){
+    nL2=secNote('info','📊','Data aksi CS belum tersedia.');
+  } else if(fuPct>=60){
+    nL2=secNote('warn','📞',''+fuPct+'% leads masih aktif di-follow up ('+ld.follow_up+' leads). Masih banyak pipeline yang bisa dikonversi. '+closePct+'% sudah closing, '+arsipPct+'% diarsipkan.');
+  } else if(arsipPct>=50){
+    nL2=secNote('bad','🗄️',arsipPct+'% leads sudah diarsipkan ('+ld.arsip+' leads). Cek apakah arsip terlalu cepat dilakukan sebelum leads benar-benar tidak prospek.');
+  } else if(closePct>=15){
+    nL2=secNote('ok','💰',''+closePct+'% leads sudah closing ('+kolKBeli+' beli). '+fuPct+'% masih dalam proses follow up.');
+  } else {
+    nL2=secNote('info','📋','Follow Up: '+ld.follow_up+' ('+fuPct+'%) · Arsip: '+ld.arsip+' ('+arsipPct+'%) · Beli/Closing: '+kolKBeli+' ('+closePct+'%).');
+  }
+
+  // note-leads-1/note-leads-2 sudah gak ada elemennya (Distribusi Leads
+  // dihapus) — nL1/nL2 dibiarin sebagai teks yang dihitung tapi gak
+  // ditampilin ke mana-mana, aman gak dipanggil.
+}
+
+// ── HALAMAN: 1 = Report CEO, 2 = Breakdown Toko, 3 = Breakdown Jasa ──
+function showPage(n){
+  n = (n===2||n===3)?n:1;
+  document.getElementById('page-1').style.display = n===1?'block':'none';
+  document.getElementById('page-2').style.display = n===2?'block':'none';
+  document.getElementById('page-3').style.display = n===3?'block':'none';
+  document.getElementById('ptab-1').classList.toggle('active',n===1);
+  document.getElementById('ptab-2').classList.toggle('active',n===2);
+  document.getElementById('ptab-3').classList.toggle('active',n===3);
+  try{localStorage.setItem('exec_dash_page',String(n));}catch(e){}
+  // chart yang dibuat saat halaman tersembunyi perlu di-resize
+  try{
+    var ids=['chart-daily','chart-nota','chart-weekly','chart-jasa-cat'];
+    ids.forEach(function(id){var el=document.getElementById(id);var c=el&&Chart.getChart(el);if(c)c.resize();});
+  }catch(e){}
+  window.scrollTo(0,0);
+}
+(function(){var n=1;try{n=parseInt(localStorage.getItem('exec_dash_page'),10)||1;}catch(e){} document.addEventListener('DOMContentLoaded',function(){showPage(n);});})();
+
+// ── RENDER ALL ────────────────────────────────────────
+function renderAll(){
+  var data=getMonthData(SEL_MONTH);
+  var lbl=document.getElementById('month-now-lbl');
+  if(lbl)lbl.textContent=ymLabel(SEL_MONTH);
+  renderKPIs(data);
+  renderKumasindo();
+  renderKonsolidasi(data);
+  renderJasa();
+  renderPipeline();
+  try{ renderBudgetToko(data); }catch(e){ console.error('[Budget Toko]',e); }
+  try{ renderBudgetJasa(); }catch(e){ console.error('[Budget Jasa]',e); }
+  renderSectionNotes(data);
+  renderCharts(data);
+}
+
+// ── PATOKAN ROAS (MER = Deal Sales ÷ Biaya Iklan) ─────
+// Satu-satunya sumber patokan ROAS di seluruh dashboard. Ini MER (total Deal Sales
+// ÷ total biaya iklan), BUKAN ROAS Ads Manager — jangan dibandingkan langsung.
+var ROAS_BANDS={
+  toko:[{min:35,cls:'good',ico:'🚀',lbl:'Sangat Sehat'},{min:25,cls:'good',ico:'✅',lbl:'Aman'},{min:22,cls:'warn',ico:'⚠️',lbl:'Waspada'},{min:-1,cls:'bad',ico:'❌',lbl:'Berbahaya'}],
+  jasa:[{min:25,cls:'good',ico:'🚀',lbl:'Sangat Sehat / Scale'},{min:18,cls:'good',ico:'✅',lbl:'Sehat'},{min:15,cls:'good',ico:'✅',lbl:'Sehat (minimum)'},{min:13,cls:'warn',ico:'⚠️',lbl:'Waspada'},{min:-1,cls:'bad',ico:'❌',lbl:'Berbahaya'}]
+};
+var ROAS_LIMIT={toko:22,jasa:13};   // di bawah angka ini = Berbahaya
+var ROAS_MINSEHAT={toko:25,jasa:15};
+var ROAS_TXT={
+  toko:'Patokan Toko: <22x Berbahaya · 22–<25x Waspada · 25–<35x Aman · ≥35x Sangat Sehat',
+  jasa:'Patokan Jasa: <13x Berbahaya · 13–<15x Waspada · 15–<25x Sehat (15x minimum) · ≥25x Sangat Sehat / Scale'
+};
+function roasBand(tipe,x){
+  if(!(x>0)) return null;
+  var b=ROAS_BANDS[tipe];
+  for(var i=0;i<b.length;i++){ if(x>=b[i].min) return b[i]; }
+  return b[b.length-1];
+}
+function roasBadge(tipe,x){ var b=roasBand(tipe,x); return b?b.ico+' '+b.lbl:null; }
+
+// ══════════════════════════════════════════════════════
+// TARGET BUDGET PER PEKAN  (Breakdown Toko & Breakdown Jasa)
+// ══════════════════════════════════════════════════════
+// Bobot: tiap hari kerja di Pekan 1–2 dihitung 1,5x (fase riset & launching),
+// Pekan 3 dst 1x. Alokasi per HARI KERJA (bukan per pekan) supaya pekan pendek
+// (mis. Pekan 1 yang cuma 2 hari, atau Pekan 5 yang cuma 1 hari) tidak kebagian
+// budget sebesar pekan penuh.
+// Budget bulan  = kolom Forecast di kartu Biaya Iklan (Report CEO).
+// Realisasi     = kolom Realisasi di kartu Biaya Iklan (Report CEO). Itu total
+//                 bulan berjalan; TIDAK ada angka per pekan, jadi dibandingkan
+//                 dengan target KUMULATIF sampai hari ini.
+// ROAS dinilai dari PROYEKSI akhir bulan, bukan per pekan: Pekan 1–2 sengaja
+// boros, jadi ROAS kumulatif di awal bulan memang akan tampak rendah.
+var BUDGET_BOBOT=1.5, BUDGET_PEKAN_AWAL=2;
+var BLN_PNDK=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+function weekPlan(ym, todayOverride){
+  var p=ym.split('-'), y=+p[0], m=+p[1], n=new Date(y,m,0).getDate(), now=new Date();
+  var cur=now.getFullYear()*12+now.getMonth(), tgt=y*12+(m-1);
+  var upto=(todayOverride!=null)?todayOverride:(cur===tgt?now.getDate():(tgt<cur?n:0));
+  var map={};
+  for(var day=1;day<=n;day++){
+    var dt=new Date(y,m-1,day); if(dt.getDay()===0) continue;           // Minggu tidak dihitung
+    var w=getWeekBucket(dt);
+    if(!map[w]) map[w]={w:w,hari:0,elapsed:0,first:day,last:day,bobot:(w<=BUDGET_PEKAN_AWAL?BUDGET_BOBOT:1)};
+    var e=map[w]; e.hari++; e.last=day; if(day<=upto) e.elapsed++;
+  }
+  var arr=Object.keys(map).map(Number).sort(function(a,b){return a-b;}).map(function(k){return map[k];});
+  var tot=0; arr.forEach(function(e){e.units=e.hari*e.bobot; tot+=e.units;});
+  arr.forEach(function(e){e.share=tot>0?e.units/tot:0; e.mon=m;});
+  return {weeks:arr,total:tot,upto:upto};
+}
+
+// Hitung seluruh angka (dipisah dari render supaya bisa dites)
+function budgetCalc(cfg){
+  var plan=weekPlan(cfg.ym, cfg.todayOverride), W=plan.weeks;
+  var B=+cfg.budget||0, real=+cfg.real||0, limit=ROAS_LIMIT[cfg.tipe];
+  var cum=0;
+  W.forEach(function(e){ e.tb=B*e.share; cum+=e.hari>0?e.tb*e.elapsed/e.hari:0; });
+  var sisaR=Math.max(0,B-real);
+  var basis=(+cfg.proyDeal>0)?+cfg.proyDeal:(+cfg.targetDeal||0);
+  var basisLbl=(+cfg.proyDeal>0)?'proyeksi Deal Sales':'target Deal Sales';
+  var maxTotal=basis>0?basis/limit:0;
+  var sisaMax=basis>0?Math.max(0,maxTotal-real):0;
+  var rem=B>0&&basis>0&&sisaR>sisaMax;
+  var allowed=(basis>0)?Math.min(sisaR,sisaMax):sisaR;
+  var remUnits=0; W.forEach(function(e){ e.ru=(e.hari-e.elapsed)*e.bobot; remUnits+=e.ru; });
+  W.forEach(function(e){ e.rek=(B>0&&remUnits>0)?allowed*e.ru/remUnits:0; });
+  var projSpend=real+sisaR;
+  var projRoas=(B>0&&basis>0&&projSpend>0)?+(basis/projSpend).toFixed(1):0;
+  var frontShare=0; W.forEach(function(e){ if(e.w<=BUDGET_PEKAN_AWAL) frontShare+=e.share; });
+  return {plan:plan,W:W,B:B,real:real,cum:cum,sisaR:sisaR,basis:basis,basisLbl:basisLbl,maxTotal:maxTotal,sisaMax:sisaMax,rem:rem,allowed:allowed,projRoas:projRoas,frontShare:frontShare,limit:limit};
+}
+
+function budgetBlock(cfg){
+  var c=budgetCalc(cfg), W=c.W, tipe=cfg.tipe, B=c.B, real=c.real;
+  var pace=(c.cum>0&&real>0)?real/c.cum:null;
+  var paceTxt=!real?'Realisasi belum terisi di sheet':(pace===null?'—':(pace>1.1?'Lebih cepat '+Math.round((pace-1)*100)+'% dari rencana':(pace<0.9?'Lebih lambat '+Math.round((1-pace)*100)+'% dari rencana':'Sesuai rencana')));
+  var paceCls=(pace!==null&&pace>1.1)?'warn':'';
+  var rb=roasBand(tipe,cfg.roasNow), pb=roasBand(tipe,c.projRoas);
+
+  var cards=
+    kpiCard('🗓️','Budget Bulan Ini',B?fmt(B):'—','Forecast, kartu Biaya Iklan',null,null,'hero',B?'Pekan 1–2: '+Math.round(c.frontShare*100)+'% dari budget':'Forecast belum terbaca')+
+    kpiCard('💸','Realisasi',real?fmt(real):'—',B&&real?Math.round(real/B*100)+'% dari budget bulan ini':'Kartu Biaya Iklan, Report CEO',null,B&&real?Math.min(100,real/B*100):null,'')+
+    kpiCard('🎯','Target s/d Hari Ini',B?fmt(c.cum):'—',paceTxt,null,null,paceCls)+
+    kpiCard('🧮','Sisa Budget Rencana',B?fmt(c.sisaR):'—',B&&real>B?'Realisasi sudah melewati budget':'Forecast − Realisasi',null,null,(B&&real>B)?'bad':'')+
+    kpiCard('📡','ROAS Saat Ini',cfg.roasNow?cfg.roasNow+'x':'—','Deal Sales ÷ Realisasi (kumulatif)',roasBadge(tipe,cfg.roasNow),null,rb?rb.cls:'')+
+    kpiCard('🔮',cfg.projLabel,c.projRoas?c.projRoas+'x':'—',c.basis>0?cfg.projSub:'Butuh data target / proyeksi',roasBadge(tipe,c.projRoas),null,pb?pb.cls:'')+
+    (cfg.extraCards||'');
+
+  // Plafon budget dari patokan ROAS
+  var PL=tipe==='toko'
+    ?[{x:22,l:'Plafon Berbahaya (22x)',s:'Lewat ini = Berbahaya',cls:'bad'},{x:25,l:'Batas Aman (25x)',s:'Batas bawah Aman',cls:'warn'},{x:30,l:'Tengah Aman (30x)',s:'Zona Aman 25–35x',cls:'good'},{x:35,l:'Sangat Sehat (35x)',s:'Budget segini = Sangat Sehat',cls:'good'}]
+    :[{x:13,l:'Plafon Berbahaya (13x)',s:'Lewat ini = Berbahaya',cls:'bad'},{x:15,l:'Minimum Sehat (15x)',s:'Batas bawah Sehat',cls:'warn'},{x:18,l:'Sehat (18x)',s:'Zona Sehat 18–25x',cls:'good'},{x:25,l:'Sangat Sehat (25x)',s:'Budget segini = Scale',cls:'good'}];
+  var plafon=PL.map(function(o){ return kpiCard('🧱',o.l,cfg.targetDeal>0?fmt(cfg.targetDeal/o.x):'—',o.s,null,null,cfg.targetDeal>0?o.cls:''); }).join('');
+
+  // Catatan: forecast vs plafon, dan rem
+  var notes='';
+  if(!B) notes+=secNote('info','💡','Forecast Biaya Iklan bulan ini belum terbaca dari kartu Biaya Iklan, jadi nominal Target Budget belum bisa dihitung. Porsi (%) per pekan tetap tampil.');
+  if(B&&cfg.targetDeal>0&&B>cfg.targetDeal/c.limit) notes+=secNote('bad','🛑','Forecast Biaya Iklan '+fmt(B)+' sudah melewati plafon Berbahaya '+fmt(cfg.targetDeal/c.limit)+' (target Deal Sales ÷ '+c.limit+'x). Kalau target Deal tercapai pun ROAS akhir bulan di bawah '+c.limit+'x.');
+  if(c.rem) notes+=secNote('bad','🛑','REM BUDGET: sisa rencana '+fmt(c.sisaR)+' melewati batas ROAS '+c.limit+'x berdasarkan '+c.basisLbl+' '+fmt(c.basis)+'. Sisa maksimal yang aman: '+fmt(c.sisaMax)+' (kurangi ±'+fmt(c.sisaR-c.sisaMax)+'). Kolom "Rekomendasi Sisa" sudah dihitung ulang.');
+  else if(B&&c.basis>0&&real>0) notes+=secNote('ok','✅','Sisa budget rencana '+fmt(c.sisaR)+' masih di dalam batas ROAS '+c.limit+'x ('+c.basisLbl+'). Ruang maksimal sisa: '+fmt(c.sisaMax)+'.');
+
+  // Tabel
+  var today=c.plan.upto, hasExtra=!!cfg.extraLabel;
+  var rows=W.map(function(e){
+    var state=e.elapsed===0?'wait':(e.elapsed>=e.hari?'done':'run');
+    var stTxt=state==='wait'?'Belum':(state==='done'?'Selesai':'Berjalan');
+    var tgl=e.first===e.last?(e.first+' '+BLN_PNDK[e.mon-1]):(e.first+'–'+e.last+' '+BLN_PNDK[e.mon-1]);
+    return '<tr'+(state==='run'?' class="now"':'')+'>'
+      +'<td><b>Pekan '+e.w+'</b>'+(e.w<=BUDGET_PEKAN_AWAL?'<span class="tg">riset/launching</span>':'')+'<span class="sub">'+tgl+' · <span class="st '+state+'">'+stTxt+'</span></span></td>'
+      +'<td>'+e.hari+'<span class="sub">×'+String(e.bobot).replace('.',',')+'</span></td>'
+      +'<td>'+(B?fmt(e.tb):'—')+'</td>'
+      +'<td>'+(e.share*100).toFixed(1).replace('.',',')+'%</td>'
+      +'<td>'+(state==='done'?'—':(B&&c.plan.total>0?fmt(e.rek):'—'))+'</td>'
+      +(hasExtra?'<td>'+cfg.extraFn(e)+'</td>':'')
+      +'</tr>';
+  }).join('');
+  var tot='<tr class="tot"><td>Total</td><td>'+W.reduce(function(s,e){return s+e.hari;},0)+'</td><td>'+(B?fmt(B):'—')+'</td><td>100%</td><td>'+(B?fmt(c.allowed):'—')+'</td>'+(hasExtra?'<td>'+cfg.extraTotal+'</td>':'')+'</tr>';
+  var table='<div class="chart-box" style="margin-top:12px"><div class="chart-hd"><div class="chart-title">Target Budget per Pekan</div><span class="chart-badge">'+(B?fmt(B):'—')+'</span></div>'
+    +'<div class="bpk-wrap"><table class="bpk"><thead><tr><th>Pekan</th><th>Hari kerja</th><th>Target Budget</th><th>Porsi</th><th>Rekomendasi Sisa</th>'+(hasExtra?'<th>'+cfg.extraLabel+'</th>':'')+'</tr></thead><tbody>'+rows+tot+'</tbody></table></div>'
+    +'<div class="bpk-note">'
+    +'• Pekan 1–2 diberi bobot <b>1,5x per hari kerja</b> (fase riset &amp; launching) → '+Math.round(c.frontShare*100)+'% dari budget bulan. Pekan 3 dst bobot 1x. Dibagi per hari kerja (Senin–Sabtu), jadi pekan pendek otomatis dapat porsi lebih kecil.<br>'
+    +'• Realisasi mengikuti kartu Biaya Iklan di Report CEO (total bulan berjalan, tidak ada angka per pekan), jadi dibandingkan dengan <b>target kumulatif sampai hari ini</b>.<br>'
+    +'• <b>Rekomendasi Sisa</b> = sisa budget (maksimal sesuai batas ROAS '+c.limit+'x dari '+c.basisLbl+') dibagi ke hari kerja yang belum lewat dengan bobot yang sama.<br>'
+    +'• ROAS dinilai dari <b>proyeksi akhir bulan</b>, bukan per pekan — Pekan 1–2 memang sengaja lebih boros.<br>'
+    +'• '+ROAS_TXT[tipe]+'</div></div>';
+
+  return '<div class="kpi-grid">'+cards+'</div>'
+    +'<div style="font-size:10.5px;color:var(--mut);margin:14px 0 8px;font-weight:700;text-transform:uppercase;letter-spacing:.08em">Plafon budget untuk target Deal Sales '+(cfg.targetDeal>0?fmt(cfg.targetDeal):'(belum terbaca)')+'</div>'
+    +'<div class="kpi-grid">'+plafon+'</div>'
+    +'<div style="margin-top:14px">'+notes+'</div>'+table;
+}
+
+function renderBudgetToko(d){
+  var box=document.getElementById('budget-toko'); if(!box) return;
+  var pel=getPelangganMonth(d.ym), dealByW={}, dealTot=0;
+  pel.forEach(function(r){ var w=getWeekBucket(r.date); if(w<0) return; dealByW[w]=(dealByW[w]||0)+r.jumlah; dealTot+=r.jumlah; });
+  box.innerHTML=budgetBlock({
+    tipe:'toko', ym:d.ym, budget:d.ads_forecast, real:d.actual_spend,
+    targetDeal:d.target, proyDeal:d.proyeksi_deal, roasNow:d.roas,
+    projLabel:'Proyeksi ROAS Akhir Bulan', projSub:'Proyeksi Deal Sales ÷ (Realisasi + Sisa Budget)',
+    extraLabel:'Deal Sales', extraFn:function(e){ return dealByW[e.w]?fmt(dealByW[e.w]):'—'; }, extraTotal:dealTot?fmt(dealTot):'—'
+  });
+}
+
+function renderBudgetJasa(){
+  var box=document.getElementById('budget-jasa'); if(!box) return;
+  var ym=SEL_MONTH, km=D.km||{}, ad=(D.ads&&D.ads.proyek&&D.ads.proyek.ym===ym)?D.ads.proyek:{real:0,fc:0};
+  var ok=km.found&&km.ym===ym, target=ok?km.target:0, deal=ok?km.potensi:0, spend=ad.real||0;
+  var roas=spend>0&&deal>0?+(deal/spend).toFixed(1):0;
+  var sv=(D.jasa||[]).filter(function(r){return r.ym===ym&&r.dt;}), svByW={};
+  sv.forEach(function(r){ var dt=r.dt instanceof Date?r.dt:new Date(r.dt); if(isNaN(dt)) return; var w=getWeekBucket(dt); if(w<0) return; svByW[w]=(svByW[w]||0)+1; });
+  var svTot=(D.jasa||[]).filter(function(r){return r.ym===ym;}).length;
+  var extra=kpiCard('🧾','Biaya per Survey',spend>0&&svTot>0?fmt(spend/svTot):'—',svTot+' survey bulan ini (Realisasi ÷ Survey)',null,null,'');
+  box.innerHTML=budgetBlock({
+    tipe:'jasa', ym:ym, budget:ad.fc, real:spend,
+    targetDeal:target, proyDeal:0, roasNow:roas,
+    projLabel:'ROAS jika Target Tercapai', projSub:'Target Deal ÷ (Realisasi + Sisa Budget)',
+    extraCards:extra,
+    extraLabel:'Survey Masuk', extraFn:function(e){ return svByW[e.w]||'—'; }, extraTotal:svTot||'—'
+  }) + (ok?'':secNote('warn','⚠️','Data Kumasindo (Target / Deal) belum terbaca dari tab Database Dashboard, jadi plafon dan ROAS belum bisa dihitung.'))
+    + secNote('info','ℹ️','Jasa punya siklus panjang (survey hari ini baru closing beberapa hari/minggu kemudian) dan nilai Deal hanya tersedia per bulan, bukan per pekan. Jadi ROAS Jasa selalu terlambat; pantau juga Biaya per Survey dan jumlah survey per pekan sebagai indikator dini.');
+}
+
+// ── KPI BLOCKS ────────────────────────────────────────
+function renderKPIs(d){
+  var rCls=(roasBand('toko',d.roas)||{}).cls||'bad';
+  var dap=d.deal_sales_pct;
+  var dacls=dap>=100?'good':dap>=80?'warn':'bad';
+  var dpCls = d.proyeksi_deal>0 ? (d.proyeksi_deal>=d.target?'good':d.proyeksi_deal>=d.target*0.8?'warn':'bad') : '';
+  var dpPct = d.target>0&&d.proyeksi_deal>0 ? pct(d.proyeksi_deal,d.target) : null;
+
+  // ROW 1: Target vs Deal Sales — Gap Omzet & ROAS sekarang berbasis
+  // Deal Sales (bukan Omzet Real lagi), sesuai keputusan user.
+  document.getElementById('kpi-omzet').innerHTML=
+    kpiCard('🎯','Target Omzet',fmt(d.target),'Bulan '+ymLabel(d.ym),null,null,'hero',d.hari_kerja>0?'Hari Kerja: '+d.hari_kerja+' hari':'Hari Kerja: —')+
+    kpiCard('🤝','Deal Sales',fmt(d.deal_sales),'Sheet KESIMPULAN (B23)',null,null,'')+
+    kpiCard('📈','Pencapaian Deal Sales',dap+'%',fmt(d.deal_sales)+' / '+fmt(d.target),null,dap,dacls)+
+    kpiCard('💸','Biaya Iklan',d.actual_spend?fmt(d.actual_spend):'—','Realisasi '+ymLabel(d.ym),null,null,'',d.ads_forecast?'Forecast: '+fmt(d.ads_forecast):'')+
+    kpiCard('📡','ROAS',d.roas?d.roas+'x':'—','Deal Sales ÷ Biaya Iklan',
+      roasBadge('toko',d.roas),null,rCls,'Aman mulai ≥'+ROAS_MINSEHAT.toko+'x · Berbahaya <'+ROAS_LIMIT.toko+'x')+
+    kpiCard('📉','Gap Omzet',fmt(Math.abs(d.gap_omzet)),
+      d.gap_omzet<=0?'✅ Deal Sales sudah melampaui target':'Sisa yang harus dicapai (vs Deal Sales)',
+      d.gap_omzet<=0?'▲ +'+fmt(Math.abs(d.gap_omzet)):null,null,d.gap_omzet<=0?'good':'bad')+
+    kpiCard('🔮','Proyeksi Akhir Bulan',d.proyeksi_deal?fmt(d.proyeksi_deal):'—',
+      dpPct!==null?dpPct+'% dari target (sudah ×95% toleransi telat bayar)':'Butuh data hari kerja',null,null,dpCls,d.hari_aktif>0?'Hari Aktif: '+d.hari_aktif+' hari':'Hari Aktif: —');
+  var nk=document.getElementById('note-ke');
+  if(nk) nk.innerHTML='<div class="sec-note info" style="margin:12px 0 0"><span class="sec-note-ico">📐</span><span>'+ROAS_TXT.toko+'. ROAS ini MER (Deal Sales ÷ total biaya iklan), bukan ROAS Ads Manager.</span></div>';
+}
+
+// ── KUMASINDO — Target vs Proyeksi (6 kartu: tanpa Proyeksi Akhir Bulan) ──
+function renderKumasindo(){
+  var box=document.getElementById('kpi-km'); if(!box)return;
+  var ym=SEL_MONTH, km=D.km||{}, ad=(D.ads&&D.ads.proyek&&D.ads.proyek.ym===ym)?D.ads.proyek:{real:0,fc:0};
+  var ok = km.found && km.ym===ym;
+  var target=ok?km.target:0, deal=ok?km.potensi:0, done=ok?km.terlaksana:0;
+  var spend=ad.real||0, fc=ad.fc||0;
+  var now=new Date(), py=+ym.split('-')[0], pm=+ym.split('-')[1];
+  var total=new Date(py,pm,0).getDate();                       // jumlah hari bulan itu (Minggu & tgl merah tetap dihitung)
+  var elapsed=(now.getFullYear()===py&&now.getMonth()+1===pm)?now.getDate():total;
+  var dap=pct(deal,target), gap=target-deal;
+  var roas=spend>0&&deal>0?+(deal/spend).toFixed(1):0;
+  var dacls=dap>=100?'good':dap>=80?'warn':'bad';
+  var rCls=(roasBand('jasa',roas)||{}).cls||'bad';
+  box.innerHTML=
+    kpiCard('🎯','Target Omzet',target?fmt(target):'—','Bulan '+ymLabel(ym),null,null,'hero','Hari berjalan: '+elapsed+' dari '+total+' hari')+
+    kpiCard('🤝','Deal Sales',ok?fmt(deal):'—','Omzet Potensi Proyek',null,null,'',done?'Terlaksana: '+fmt(done):'')+
+    kpiCard('📈','Pencapaian Deal Sales',target?dap+'%':'—',target?fmt(deal)+' / '+fmt(target):'Target belum diisi',null,target?dap:null,target?dacls:'')+
+    kpiCard('💸','Biaya Iklan',spend?fmt(spend):'—','Realisasi '+ymLabel(ym),null,null,'',fc?'Forecast: '+fmt(fc):'')+
+    kpiCard('📡','ROAS',roas?roas+'x':'—','Deal Sales ÷ Biaya Iklan',roasBadge('jasa',roas),null,roas?rCls:'','Sehat mulai ≥'+ROAS_MINSEHAT.jasa+'x · Berbahaya <'+ROAS_LIMIT.jasa+'x')+
+    kpiCard('📉','Gap Omzet',target?fmt(Math.abs(gap)):'—',gap<=0&&target?'✅ Deal Sales sudah melampaui target':'Sisa yang harus dicapai (vs Deal Sales)',gap<=0&&target?'▲ +'+fmt(Math.abs(gap)):null,null,target?(gap<=0?'good':'bad'):'');
+  var note=document.getElementById('note-km');
+  if(note){
+    var msg='';
+    if(!ok) msg='Data Kumasindo belum terbaca dari tab Database Dashboard — cek nama bulan di kolom Bulan dan kolom Target.';
+    else if(!target) msg='Kolom Target untuk '+ymLabel(ym)+' belum diisi di tab Database Dashboard.';
+    else if(!(D.ads&&D.ads.proyek&&D.ads.proyek.found)) msg='Biaya Iklan Kumasindo belum terbaca dari tab proyek (akun 06.1301).';
+    note.innerHTML=(msg?'<div class="sec-note warn" style="margin:12px 0 0"><span class="sec-note-ico">⚠️</span><span>'+msg+'</span></div>':'')
+      +'<div class="sec-note info" style="margin:12px 0 0"><span class="sec-note-ico">📐</span><span>'+ROAS_TXT.jasa+'. ROAS ini MER (Deal ÷ total biaya iklan), bukan ROAS Ads Manager.</span></div>';
+  }
+}
+
+// ── KONSOLIDASI (Report CEO, paling bawah) ──
+// Ukuran = Deal Sales (Kubah Emas) + Deal Project (Kumasindo, Omzet Potensi Proyek) — kemampuan marketing meng-deal-kan, BUKAN cash masuk (Terlaksana).
+// Target Konsolidasi = Target Kubah Emas + Target Kumasindo. Ikut bulan terpilih di header.
+function renderKonsolidasi(d){
+  var box=document.getElementById('kpi-kons'); if(!box) return;
+  var ym=SEL_MONTH, km=D.km||{};
+  // Target Toko = kartu "Target Perusahaan" di Breakdown Toko (tabel FORECAST kolom D),
+  // BUKAN "Target Omzet" dari KESIMPULAN. Tabel FORECAST hanya dibaca untuk bulan berjalan.
+  var keTarget=(ym===nowYM())?(+d.target_perusahaan||0):0, keDeal=+d.deal_sales||0;
+  var kmOk=!!(km.found&&km.ym===ym);
+  var kmTarget=kmOk?(+km.target||0):0, kmDeal=kmOk?(+km.potensi||0):0;
+  var keOk=keTarget>0;
+  var total=keDeal+kmDeal, target=keTarget+kmTarget;
+  var complete=keOk&&kmOk&&kmTarget>0;   // persen hanya dihitung kalau KEDUA divisi lengkap (omzet + target)
+  var p=complete?pct(total,target):0;
+  var cls=p>=100?'good':p>=80?'warn':'bad';
+  // persentase = pencapaian tiap divisi terhadap TARGET DIVISINYA SENDIRI (bukan porsi dari total)
+  var ach=function(x,t){return t>0?pct(x,t).toFixed(1).replace('.',',')+'% dari target':'Target belum terbaca';};
+  box.innerHTML=
+    kpiCard('🏪','Deal Sales Kubah Emas',fmt(keDeal),ach(keDeal,keTarget),null,null,'',keTarget?'Target: '+fmt(keTarget):'')+
+    kpiCard('🏗️','Deal Project Kumasindo',kmOk?fmt(kmDeal):'—',kmOk?ach(kmDeal,kmTarget):'Data belum terbaca',null,null,'',kmTarget?'Target: '+fmt(kmTarget):'')+
+    kpiCard('💰','Total Deal Konsolidasi',fmt(total),'Deal Sales + Deal Project',null,null,'hero',complete?'Target Konsolidasi: '+fmt(target):'')+
+    kpiCard('📈','Pencapaian vs Target Konsolidasi',complete?p.toFixed(1).replace('.',',')+'%':'—',complete?fmt(total)+' / '+fmt(target):'Belum bisa dihitung: data/target salah satu divisi belum lengkap',null,complete?p:null,complete?cls:'');
+  var msgs=[];
+  if(!keOk) msgs.push('Target Perusahaan Kubah Emas (tabel FORECAST) bulan '+ymLabel(ym)+' belum terbaca, jadi persentase konsolidasi belum bisa dihitung.');
+  if(!kmOk) msgs.push('Data Kumasindo bulan '+ymLabel(ym)+' belum terbaca, jadi Total Deal hanya berisi Kubah Emas dan persentase konsolidasi belum bisa dihitung.');
+  else if(!kmTarget) msgs.push('Target Kumasindo bulan '+ymLabel(ym)+' belum diisi, jadi persentase konsolidasi belum bisa dihitung.');
+  var n=document.getElementById('note-kons');
+  if(n) n.innerHTML=msgs.map(function(m){return '<div class="sec-note warn" style="margin:12px 0 0"><span class="sec-note-ico">⚠️</span><span>'+esc(m)+'</span></div>';}).join('');
+}
+
+// ── MARKETING KPI ROW (sisa: Cost per Lead, Target Harian, Real Harian) ──
+function renderMarketingKPIs(d){
+  renderAOVKPIs(d);
+  renderTargetPerusahaanKPIs(d);
+}
+
+// ── VALIDASI NOTA PER MEDIA — bandingin Online+Offline (dari data
+// beneran dicatet) vs Jumlah Nota resmi (KESIMPULAN B7). Kalau beda
+// jauh, kasih tau — ada kemungkinan channel lain yang belum kecover.
+function renderNotaMediaValidasi(d){
+  var el=document.getElementById('nota-media-validasi');
+  if(!d.hasNotaMediaData){
+    el.innerHTML='';
+    return;
+  }
+  if(d.notaMediaCocok){
+    el.innerHTML='<div style="font-size:10.5px;color:var(--mut);background:var(--card2);border-radius:10px;padding:9px 12px;margin-bottom:14px;line-height:1.6">✅ Validasi: Online ('+d.notaOnlineReal.toLocaleString('id-ID')+') + Offline ('+d.notaOfflineReal.toLocaleString('id-ID')+') = '+d.notaMediaTotal.toLocaleString('id-ID')+' — cocok sama Jumlah Nota resmi ('+d.jumlah_nota_card.toLocaleString('id-ID')+').</div>';
+  } else {
+    el.innerHTML='<div style="font-size:10.5px;color:var(--red);background:var(--red-l);border:1px solid #FECACA;border-radius:10px;padding:9px 12px;margin-bottom:14px;line-height:1.6">⚠️ Selisih terdeteksi: Online+Offline dari tabel Nota per Media = '+d.notaMediaTotal.toLocaleString('id-ID')+', tapi Jumlah Nota resmi (KESIMPULAN B7) = '+d.jumlah_nota_card.toLocaleString('id-ID')+' (beda '+d.notaMediaSelisih.toLocaleString('id-ID')+'). Kemungkinan ada channel closing yang belum kecatet di salah satu sumber — cek manual.</div>';
+  }
+}
+
+// Closing Rate = Jumlah Nota ÷ Traffic (Chat New + Chat Existing + Leads Offline, Rekap Harian CS).
+// Cuma hari yang punya nota DAN traffic yang dihitung; kalau masih ada hari yang belum
+// punya traffic -> DATA SEBAGIAN, dan warnanya tidak pernah hijau.
+function closingRateCard(d){
+  var L='Closing Rate';
+  function dm(k){var p=String(k).split('-');return p[2]+'/'+p[1];}
+  if(d.cr_traffic===null){
+    var why=D.traffic_err?'Gagal memuat Rekap Harian CS':(!d.crTrafficRows?'Belum ada data Traffic bulan ini (Rekap Harian CS kolom V, Y, AD)':(!d.crNotaDayCount?'Nota harian bulan ini belum terbaca (REPORT V.2 kolom I)':'Belum ada hari yang punya nota dan traffic sekaligus'));
+    return kpiCard('📲',L,'—',why,null,null,'');
+  }
+  var sub=d.crNota.toLocaleString('id-ID')+' Jumlah Nota ÷ '+d.crTraffic.toLocaleString('id-ID')+' Traffic';
+  var parts=[];
+  if(d.crPartial) parts.push('⚠️ DATA SEBAGIAN — baru '+d.crDays+' dari '+d.crNotaDays+' hari yang punya data traffic (sejak '+dm(d.crFirst)+'), belum final.');
+  if(d.crAdMiss>0) parts.push('Leads Offline (kolom AD) kosong di '+d.crAdMiss+' dari '+d.crDays+' hari — Traffic kurang.');
+  var cls=d.cr_traffic>=20?'good':d.cr_traffic>=15?'warn':'bad';
+  if(d.crPartial&&cls==='good') cls='warn';
+  return kpiCard('📲',L,d.cr_traffic+'%',sub,null,null,cls,parts.join(' '));
+}
+
+function renderAOVKPIs(d){
+  document.getElementById('kpi-aov').innerHTML=
+    kpiCard('🧾','Jumlah Nota',d.jumlah_nota_card?d.jumlah_nota_card.toLocaleString('id-ID'):'—',
+      d.nota_ideal_c26?('Jumlah Nota Ideal adalah '+d.nota_ideal_c26.toLocaleString('id-ID')+' → '+(d.jumlah_nota_card>=d.nota_ideal_c26?'✅ lebih '+(d.jumlah_nota_card-d.nota_ideal_c26).toLocaleString('id-ID')+' nota dari ideal':'⚠️ kurang '+(d.nota_ideal_c26-d.jumlah_nota_card).toLocaleString('id-ID')+' nota dari ideal')):('Bulan '+ymLabel(d.ym)),
+      null,null,d.nota_ideal_c26&&d.jumlah_nota_card?(d.jumlah_nota_card>=d.nota_ideal_c26?'good':'bad'):'')+
+    kpiCard('💵','AOV (Average Order Value)',d.aov_card?fmt(d.aov_card):'—','Sheet KESIMPULAN',null,null,'')+
+    kpiCard('🎯','Ideal AOV',d.ideal_aov_card?fmt(d.ideal_aov_card):'—','Sheet KESIMPULAN (C25)',null,null,'hero')+
+    closingRateCard(d);
+  // renderNotaMediaValidasi(d); — disembunyiin sementara, nempel sama
+  // konsep "data Offline" yang belum siap jadi metrik resmi (bakal
+  // dipasang lagi bareng Closing Rate Offline nanti)
+}
+
+// ── KESIMPULAN & OPSI TINDAKAN — AOV vs Target Perusahaan ──
+// Logic-nya: bandingin AOV aktual sekarang vs Ideal AOV yang dihitung
+// khusus buat capai Target Perusahaan (bukan target lama). Dari situ
+// ditentuin: masalahnya di NILAI per transaksi (perlu upsell) atau di
+// VOLUME transaksi (perlu lebih banyak leads/follow-up), atau dua-duanya.
+function renderAOVKesimpulan(d){
+  var el=document.getElementById('aov-kesimpulan');
+  var items=[];
+
+  if(!d.target_perusahaan||!d.aov_card||!d.ideal_aov_card){
+    items.push({pri:'info',ico:'📋',title:'Data Belum Lengkap',
+      body:'Target Perusahaan, AOV, atau Jumlah Nota belum semuanya kebaca dari sheet — kesimpulan belum bisa dihitung akurat.'});
+    el.innerHTML=items.map(function(it){
+      return '<div class="advisor-item pri-'+it.pri+'"><div style="font-size:17px;flex-shrink:0">'+it.ico+'</div><div><div style="font-size:12px;font-weight:800;color:var(--txt);margin-bottom:3px">'+esc(it.title)+'</div><div style="font-size:11px;color:var(--txt2);line-height:1.6">'+esc(it.body)+'</div></div></div>';
+    }).join('');
+    return;
+  }
+
+  var aov=d.aov_card, ideal=d.ideal_aov_card, posisiProyeksi=d.posisi_proyeksi_deal_pct;
+  var gapPerusahaan=d.target_perusahaan-(d.proyeksi_deal_perusahaan||0);
+  var aovKurang = aov<ideal;
+  var selisihPct = ideal>0 ? Math.round(Math.abs(ideal-aov)/ideal*100) : 0;
+
+  // Skenario nilai per transaksi
+  if(aovKurang){
+    items.push({pri:'action',ico:'📈',title:'Dorong Nilai per Transaksi (Upsell)',
+      body:'AOV sekarang '+fmt(aov)+' masih '+selisihPct+'% di bawah Ideal AOV '+fmt(ideal)+' buat capai Target Perusahaan. Prioritas: UPSELL & BUNDLING tiap closing — tawarin paket lebih besar atau produk komplementer, bukan nambah leads baru dulu.'});
+  } else {
+    items.push({pri:'good',ico:'✅',title:'AOV Sudah di Atas Ideal',
+      body:'AOV sekarang '+fmt(aov)+' udah '+selisihPct+'% di atas Ideal AOV '+fmt(ideal)+'. Nilai per transaksi udah sehat — kalau proyeksi masih kurang, fokusin ke VOLUME transaksi, bukan harga.'});
+  }
+
+  // Skenario posisi keseluruhan
+  if(posisiProyeksi<100){
+    items.push({pri:'urgent',ico:'⚠️',title:'Proyeksi Masih di Bawah Target Perusahaan',
+      body:'Proyeksi cuma '+posisiProyeksi+'% dari Target Perusahaan kalau kecepatan sekarang dipertahanin (gap '+fmt(Math.abs(gapPerusahaan))+'). '+(aovKurang?'Aksi tercepat: naikkan AOV lewat upsell di closing yang udah ada.':'Aksi tercepat: tambah volume transaksi lewat follow-up leads yang lebih agresif.')});
+  } else {
+    items.push({pri:'good',ico:'🎯',title:'On Track ke Target Perusahaan',
+      body:'Proyeksi udah '+posisiProyeksi+'% dari Target Perusahaan. Pertahanin ritme AOV & volume transaksi yang sekarang.'});
+  }
+
+  // Skenario Closing Rate = Jumlah Nota ÷ Traffic (Chat New + Existing + Leads Offline).
+  // Ambang warna sama dengan kartu: Merah <15% / Kuning 15-19% / Hijau ≥20% (target 20%).
+  // Kalau datanya masih sebagian (traffic belum terisi sebulan penuh), selalu dikasih catatan.
+  if(d.cr_traffic!==null){
+    var cr=d.cr_traffic;
+    var crNote=d.crPartial?' Catatan: datanya masih sebagian — baru '+d.crDays+' dari '+d.crNotaDays+' hari yang punya data traffic, jadi belum final.':'';
+    var crBase='Closing Rate '+cr+'% ('+d.crNota.toLocaleString('id-ID')+' nota ÷ '+d.crTraffic.toLocaleString('id-ID')+' traffic)';
+    if(cr>=20){
+      items.push({pri:d.crPartial?'warn':'good',ico:d.crPartial?'⚠️':'✅',title:'Closing Rate Sehat'+(d.crPartial?' (Data Sebagian)':''),
+        body:crBase+' — udah di atas target 20%. Traffic yang masuk bergerak jadi nota dengan baik. Pertahankan cara CS closing yang sekarang.'+crNote});
+    } else if(cr>=15){
+      items.push({pri:'warn',ico:'⚠️',title:'Closing Rate Mendekati Target',
+        body:crBase+' — kuning, mendekati target 20% tapi belum tercapai. Cek: (1) kualitas traffic yang masuk, (2) cara CS menawarkan produk, (3) alasan chat tidak jadi beli.'+crNote});
+    } else {
+      items.push({pri:'urgent',ico:'🚨',title:'Closing Rate di Bawah Target',
+        body:crBase+' — merah, di bawah target 20%. Wajib cek: (1) kualitas traffic yang masuk, (2) cara CS menawarkan produk, (3) alasan chat tidak jadi beli. Fokus: traffic harus bergerak jadi nota.'+crNote});
+    }
+  }
+
+  el.innerHTML=items.map(function(it){
+    return '<div class="advisor-item pri-'+it.pri+'"><div style="font-size:17px;flex-shrink:0">'+it.ico+'</div><div><div style="font-size:12px;font-weight:800;color:var(--txt);margin-bottom:3px">'+esc(it.title)+'</div><div style="font-size:11px;color:var(--txt2);line-height:1.6">'+esc(it.body)+'</div></div></div>';
+  }).join('');
+}
+
+function renderTargetPerusahaanKPIs(d){
+  var hasTarget = d.target_perusahaan>0;
+  var sekarangCls = d.posisi_sekarang_pct>=90?'good':d.posisi_sekarang_pct>=70?'warn':'bad';
+  var proyeksiCls = d.posisi_proyeksi_deal_pct>=100?'good':d.posisi_proyeksi_deal_pct>=80?'warn':'bad';
+  document.getElementById('kpi-target-perusahaan').innerHTML=
+    kpiCard('🏢','Target Perusahaan',hasTarget?fmt(d.target_perusahaan):'—',
+      hasTarget?'Bulan '+ymLabel(d.ym)+' · '+d.hari_aktif_perusahaan+' hari kerja':'Data belum ketemu di tabel FORECAST',null,null,'hero')+
+    kpiCard('📍','Posisi Sekarang',hasTarget?d.posisi_sekarang_pct+'%':'—',
+      hasTarget?fmt(d.deal_sales)+' / '+fmt(d.target_perusahaan)+' (Deal Sales)':'',null,hasTarget?d.posisi_sekarang_pct:null,hasTarget?sekarangCls:'')+
+    kpiCard('🔭','Posisi Proyeksi',hasTarget&&d.proyeksi_deal_perusahaan?d.posisi_proyeksi_deal_pct+'%':'—',
+      hasTarget&&d.proyeksi_deal_perusahaan?'Proyeksi Deal '+fmt(d.proyeksi_deal_perusahaan)+' / '+fmt(d.target_perusahaan)+' (sudah ×95%)':'Butuh data hari kerja',null,
+      hasTarget?d.posisi_proyeksi_deal_pct:null,hasTarget&&d.proyeksi_deal_perusahaan?proyeksiCls:'')+
+    kpiCard('🎯','Ideal AOV (vs Target Perusahaan)',d.ideal_aov_perusahaan?fmt(d.ideal_aov_perusahaan):'—',
+      d.proyeksi_transaksi_perusahaan?'Estimasi '+d.proyeksi_transaksi_perusahaan.toLocaleString('id-ID')+' nota s/d akhir bulan':'Butuh data hari kerja',null,null,'');
+}
+
+// ── CHARTS ────────────────────────────────────────────
+// Register datalabels sekali saja
+Chart.register(ChartDataLabels);
+
+// Destroy by canvas ID (reliable di Chart.js 4.x)
+function destroyChart(id){
+  var el=document.getElementById(id);
+  if(!el)return;
+  var c=Chart.getChart(el);
+  if(c)c.destroy();
+}
+
+// Omset Pelanggan (kolom JUMLAH) per hari untuk bulan ym — tahan
+// terhadap data cache (tanggal bisa balik jadi string).
+function getPelangganMonth(ym){
+  return (D.data_pelanggan||[]).map(function(r){
+    var dt=r.date instanceof Date?r.date:new Date(r.date);
+    return {date:dt,jumlah:r.jumlah||0};
+  }).filter(function(r){
+    return !isNaN(r.date)&&(r.date.getFullYear()+'-'+String(r.date.getMonth()+1).padStart(2,'0'))===ym;
+  }).sort(function(a,b){return a.date-b.date;});
+}
+
+function renderCharts(d){
+  var isDark=false;
+  var grid=isDark?'rgba(255,255,255,.06)':'rgba(0,0,0,.05)';
+  var tc=isDark?'#6B6E7A':'#7A7E8A';
+
+  // ── CHART 1: Omset Pelanggan Harian vs Target Harian (BATANG) ─────
+  var pel=getPelangganMonth(d.ym);
+  var labels=pel.map(function(r){return String(r.date.getDate()).padStart(2,'0')+'/'+String(r.date.getMonth()+1).padStart(2,'0');});
+  var pelangganData=pel.map(function(r){return r.jumlah;});
+  var targets=labels.map(function(){return d.target_harian||0;});
+  document.getElementById('chart-badge-1').textContent=labels.length+(labels.length?' hari data':' — belum ada data harian');
+
+  destroyChart('chart-daily');
+  var chartDailyDatasets=[
+    {
+      label:'Omset Pelanggan (Umum+Tukang+Proyek)',
+      data:pelangganData,
+      backgroundColor:'rgba(255,199,44,.92)',borderColor:'#E0A800',
+      borderWidth:1,borderRadius:6,order:2,
+    },
+    {
+      type:'line',
+      label:'Target Harian',
+      data:targets,
+      borderColor:'#1F2128',
+      borderDash:[5,4],borderWidth:2,
+      pointRadius:0,fill:false,tension:0,order:1,
+    }
+  ];
+  new Chart(document.getElementById('chart-daily').getContext('2d'),{
+    type:'bar',
+    data:{
+      labels:labels,
+      datasets:chartDailyDatasets
+    },
+    options:{
+      responsive:true,maintainAspectRatio:true,
+      plugins:{
+        datalabels:{display:false},
+        legend:{position:'bottom',labels:{font:{size:10},boxWidth:14,padding:10,color:tc}},
+        tooltip:{callbacks:{label:function(c){
+          if(c.dataset.type==='line')return' Target: '+fmt(c.parsed.y);
+          return' Omzet: '+fmt(c.parsed.y);
+        }}}
+      },
+      scales:{
+        x:{grid:{color:grid},ticks:{color:tc,font:{size:9},maxTicksLimit:16}},
+        y:{grid:{color:grid},ticks:{color:tc,font:{size:9},callback:function(v){return fmt(v);}},beginAtZero:true}
+      }
+    }
+  });
+
+  // ── Data leads (masih dipakai Cost per Lead & Diagnosa Otomatis,
+  // TAPI chart-badge-2 udah gak ada elemennya karena Distribusi Leads
+  // dihapus — jadi baris innerHTML-nya dihapus, sisanya dibiarin) ──
+  var ld=d.leads||{total:0,beli:0,tanya:0,ttb:0,follow_up:0,arsip:0};
+  var ldTotal=ld.total||1;
+  var kolKBeli=ld.beli||0;
+  var kolKTotal=(ld.follow_up||0)+(ld.arsip||0)+kolKBeli||1;
+
+  function makeDonut(canvasId,labels,data,colors,total){
+    destroyChart(canvasId);
+    new Chart(document.getElementById(canvasId).getContext('2d'),{
+      type:'doughnut',
+      data:{
+        labels:labels,
+        datasets:[{
+          data:data,
+          backgroundColor:colors,
+          borderColor:isDark?'#1E2028':'#ffffff',
+          borderWidth:2,hoverOffset:5,
+        }]
+      },
+      options:{
+        responsive:true,maintainAspectRatio:true,cutout:'48%',
+        plugins:{
+          legend:{position:'bottom',labels:{font:{size:9.5},boxWidth:11,padding:7,color:tc}},
+          tooltip:{callbacks:{label:function(c){
+            var p=total>0?Math.round(c.parsed/total*100):0;
+            return' '+c.label+': '+c.parsed+' ('+p+'%)';
+          }}},
+          datalabels:{
+            color:'#fff',
+            textShadowBlur:4,textShadowColor:'rgba(0,0,0,.6)',
+            font:{weight:'bold',size:11},
+            anchor:'center',align:'center',
+            formatter:function(val,ctx){
+              if(!val||val===0)return null;
+              var p=total>0?Math.round(val/total*100):0;
+              if(p<5)return null;
+              return val+'\n'+p+'%';
+            }
+          }
+        }
+      }
+    });
+  }
+
+  // Distribusi Leads (2 diagram bulat) sudah dihapus dari dashboard —
+  // gak dipanggil lagi di sini. Perhitungan ld/ldTotal/kolKBeli/
+  // kolKTotal di atas sengaja dibiarin (masih aman, gak dipanggil ke
+  // mana-mana, gak ganggu apapun) biar gak perlu bongkar logic Leads
+  // yang lebih luas di Diagnosa Otomatis & Cost per Lead.
+
+  renderMarketingKPIs(d);
+  renderNotaChart(d);
+  renderWeeklyChart(d);
+}
+
+
+// ── BREAKDOWN JASA — data survey CS (Data Deals Survey) ─────────────
+// Deteksi kolom lewat label header (pola yang sama dgn app CS: tanggal / kategori).
+// Dibaca per index kolom (bukan per label) supaya header kembar tidak saling timpa.
+function parseJasaSurvey(table){
+  var cols=table.cols||[];
+  var h=cols.map(function(c){return String(c.label||'').toLowerCase();});
+  function find(){for(var a=0;a<arguments.length;a++){var kw=arguments[a];for(var i=0;i<h.length;i++){if(h[i].indexOf(kw)>=0)return i;}}return -1;}
+  var cDate=find('tanggal','date','tgl','waktu','timestamp','created');
+  var cCat =find('kategori','sumber','source','jenis','tipe','channel');
+  console.log('[Jasa Survey] header:',h,'| kolom tanggal idx=',cDate,'| kategori idx=',cCat,'| baris=',(table.rows||[]).length);
+  if(cDate<0) return [];
+  var out=[];
+  (table.rows||[]).forEach(function(r){
+    var c=r.c?r.c[cDate]:null; if(!c||c.v===null||c.v===undefined) return;
+    var v=c.v, dv=null;
+    if(v instanceof Date) dv=v;
+    else{
+      var s=String(v).trim(), m;
+      if((m=s.match(/^Date\((\d+),(\d+),(\d+)/))) dv=new Date(+m[1],+m[2],+m[3]);
+      else if((m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/))) dv=new Date(+m[3],+m[2]-1,+m[1]);
+      else{var d2=new Date(s); if(!isNaN(d2)) dv=d2;}
+    }
+    if(!dv||isNaN(dv)) return;
+    var cc=(cCat>=0&&r.c[cCat]&&r.c[cCat].v!==null&&r.c[cCat].v!==undefined)?String(r.c[cCat].v).trim():'';
+    out.push({ym:dv.getFullYear()+'-'+String(dv.getMonth()+1).padStart(2,'0'),cat:cc||'Lainnya',dt:dv});
+  });
+  return out;
+}
+
+var JASA_COLORS=['#F77625','#1F2128','#F5C518','#2563EB','#16A34A','#7C3AED','#DC2626','#0D9488'];
+
+var JASA_SEL=''; // '' = bulan berjalan, 'ALL' = semua data, 'YYYY-MM' = bulan tertentu. HANYA untuk halaman Breakdown Jasa.
+function setJasaPeriod(v){ JASA_SEL=v||''; renderJasa(); }
+
+function jasaMonthsDesc(){
+  var seen={}; (D.jasa||[]).forEach(function(r){seen[r.ym]=1;});
+  seen[nowYM()]=1; // bulan berjalan selalu ada di pilihan, walau belum ada data
+  return Object.keys(seen).sort().reverse();
+}
+function populateJasaPeriod(selVal){
+  var el=document.getElementById('jasa-period'); if(!el) return;
+  var months=jasaMonthsDesc(), now=nowYM();
+  el.innerHTML='<option value="ALL">Semua Data</option>'+months.map(function(m){
+    return '<option value="'+m+'">'+ymLabel(m)+(m===now?' (bulan ini)':'')+'</option>';}).join('');
+  el.value=selVal;
+}
+
+function renderJasa(){
+  var kpi=document.getElementById('kpi-jasa'); if(!kpi) return;
+  var now=nowYM();
+  var all=D.jasa||[];
+  var sel=JASA_SEL||now;
+  var isAll=(sel==='ALL');
+  if(!isAll&&jasaMonthsDesc().indexOf(sel)<0){ sel=now; JASA_SEL=''; }
+  var isCurrent=(!isAll&&sel===now);
+  var periodLabel=isAll?'Semua Data':ymLabel(sel);
+  populateJasaPeriod(sel);
+
+  var cur=isAll?all:all.filter(function(r){return r.ym===sel;});
+  var prevYm=null, prevN=0;
+  if(!isAll){
+    var pp=sel.split('-'), py=+pp[0], pm=+pp[1]-1;
+    prevYm=(pm===0?(py-1)+'-12':py+'-'+String(pm).padStart(2,'0'));
+    prevN=all.filter(function(r){return r.ym===prevYm;}).length;
+  }
+  var total=cur.length;
+  var monthsSeen={}; cur.forEach(function(r){monthsSeen[r.ym]=(monthsSeen[r.ym]||0)+1;});
+  var nMonths=Object.keys(monthsSeen).length;
+  var prevWord=isCurrent?'bulan lalu':'bulan sebelumnya';
+
+  var cats={}; cur.forEach(function(r){cats[r.cat]=(cats[r.cat]||0)+1;});
+  var entries=Object.keys(cats).map(function(k){return [k,cats[k]];}).sort(function(a,b){return b[1]-a[1];});
+  var top=entries[0];
+  var topPct=top&&total?Math.round(top[1]/total*100):0;
+
+  document.getElementById('jasa-src').textContent='Sumber: Data Deals Survey · periode: '+periodLabel+(isCurrent?' (bulan berjalan)':'');
+
+  // sub-teks Total Survey
+  var grow, gp=null;
+  if(isAll){
+    grow='<span class="jasa-grow-nt">'+nMonths+' bulan data</span>';
+  } else {
+    grow='<span class="jasa-grow-nt">'+prevWord[0].toUpperCase()+prevWord.slice(1)+': '+prevN.toLocaleString('id-ID')+' survey</span>';
+    if(prevN>0){
+      gp=Math.round((total-prevN)/prevN*100);
+      grow=gp>0?'<span class="jasa-grow-up">▲ +'+gp+'% vs '+prevWord+' ('+prevN+')</span>'
+          :gp<0?'<span class="jasa-grow-dn">▼ '+gp+'% vs '+prevWord+' ('+prevN+')</span>'
+          :'<span class="jasa-grow-nt">= sama vs '+prevWord+' ('+prevN+')</span>';
+    }
+  }
+  function card(ico,lbl,val,sub){return '<div class="kpi-card"><span class="kpi-ico">'+ico+'</span><span class="kpi-lbl">'+lbl+'</span><span class="kpi-val">'+esc(String(val))+'</span><span class="kpi-sub">'+sub+'</span></div>';}
+  kpi.innerHTML=
+    card('📋','Total Survey',total.toLocaleString('id-ID'),grow)+
+    card('🌟','Kategori Terbesar',top?top[0]:'—',top?(top[1].toLocaleString('id-ID')+' survey ('+topPct+'%)'):'Belum ada data');
+
+  // catatan ringkasan
+  var n1, early=isCurrent?' <span style="opacity:.8">(Bulan ini belum selesai, bandingkan dengan hati-hati.)</span>':'';
+  if(D.jasa_err&&!all.length) n1=secNote('bad','❌','Data survey gagal dimuat: '+esc(D.jasa_err)+'. Cek sheet "Data Deals Survey" masih "Anyone with the link".');
+  else if(!total) n1=secNote('info','📊','Belum ada survey untuk '+periodLabel+'.');
+  else if(isAll) n1=secNote('info','📋',total.toLocaleString('id-ID')+' survey dari '+nMonths+' bulan data.');
+  else if(prevN>0&&gp>10) n1=secNote('ok','📈','Survey '+periodLabel+': '+total+' vs '+prevN+' '+prevWord+' (+'+gp+'%). Volume leads CS meningkat — pastikan kapasitas follow-up memadai.'+early);
+  else if(prevN>0&&gp<-10) n1=secNote('warn','📉','Survey '+periodLabel+': '+total+' vs '+prevN+' '+prevWord+' ('+gp+'%).'+(isCurrent?' Bulan ini masih berjalan, jadi penurunan bisa wajar di awal bulan. Kalau di akhir bulan masih turun, cek traffic dan iklan.':' Cek traffic dan iklan di bulan itu.'));
+  else n1=secNote('info','📋',total+' survey di '+periodLabel+'.'+(prevN>0?' Setara dengan '+prevWord+' ('+prevN+').':''));
+  document.getElementById('note-jasa-ringkasan').innerHTML=n1;
+
+  renderJasaLeadsBaru(cur,periodLabel,isCurrent);
+  var jr=renderJasaLeadRatio(cur,sel,isAll,periodLabel,isCurrent), jc=renderJasaCostPerSurvey(cur,sel,isAll,periodLabel,isCurrent);
+  var jm=jr.msgs.concat(jc.msgs);
+  if(jr.ok||jc.ok) jm.push(secNote('info','ℹ️','Rasio Kontribusi Leads = (Leads + Follow Up bulan ini) ÷ Lead Masuk (app Leads Jasa). Cost Per Survey = Realisasi biaya iklan Jasa ÷ survey Leads + Follow Up bulan ini. Keduanya di periode yang sama.'+(isCurrent?' Bulan ini belum selesai: lead masih dalam follow up dan biaya masih bertambah, jadi angkanya masih bisa bergeser.':'')+' Kategori survey diisi manual oleh CS.'));
+  document.getElementById('note-jlr').innerHTML=jm.join('');
+
+  // tabel Performa Survey: jumlah survey per bulan pada periode terpilih
+  var perfMonths=isAll?Object.keys(monthsSeen).sort().reverse():[sel];
+  var perfEl=document.getElementById('jasa-perf');
+  document.getElementById('jasa-perf-badge').textContent=perfMonths.length+' bulan';
+  if(!all.length){
+    perfEl.innerHTML='<tbody><tr><td style="color:var(--mut)">Belum ada data survey.</td></tr></tbody>';
+  } else {
+    var perfRows=perfMonths.map(function(m){
+      var n=all.filter(function(r){return r.ym===m;}).length;
+      return '<tr'+(m===now?' class="cur"':'')+'><td>'+ymLabel(m)+(m===now?' <span style="font-weight:600;color:var(--mut)">(bulan ini)</span>':'')+'</td><td class="r">'+n.toLocaleString('id-ID')+'</td></tr>';
+    }).join('');
+    var totRow=(isAll&&perfMonths.length>1)?'<tr class="tot"><td>Total</td><td class="r">'+total.toLocaleString('id-ID')+'</td></tr>':'';
+    perfEl.innerHTML='<thead><tr><th>Bulan</th><th class="r">Jumlah Survey</th></tr></thead><tbody>'+perfRows+totRow+'</tbody>';
+  }
+
+  // donut
+  destroyChart('chart-jasa-cat');
+  var cv=document.getElementById('chart-jasa-cat');
+  document.getElementById('jasa-donut-badge').textContent=entries.length+' kategori';
+  document.getElementById('jasa-cat-count').textContent=entries.length+' kategori';
+  if(!entries.length){
+    cv.parentNode.style.display='none';
+    document.getElementById('note-jasa-cat').innerHTML=secNote('info','📊','Belum ada data kategori untuk '+periodLabel+'.');
+    document.getElementById('jasa-cat-list').innerHTML='<div style="font-size:12px;color:var(--mut);padding:8px 0">Tidak ada data</div>';
+    return;
+  }
+  cv.parentNode.style.display='block';
+  var colors=entries.map(function(_,i){return JASA_COLORS[i%JASA_COLORS.length];});
+  new Chart(cv.getContext('2d'),{
+    type:'doughnut',
+    data:{labels:entries.map(function(e){return e[0];}),datasets:[{data:entries.map(function(e){return e[1];}),backgroundColor:colors,borderColor:'#FFFFFF',borderWidth:2,hoverOffset:4}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'55%',
+      plugins:{
+        legend:{position:'bottom',labels:{font:{size:10},color:'#7A7E8A',padding:10,boxWidth:10}},
+        tooltip:{callbacks:{label:function(c){return ' '+c.label+': '+c.parsed+' ('+Math.round(c.parsed/total*100)+'%)';}}},
+        datalabels:{color:'#fff',font:{weight:'bold',size:11},textShadowBlur:4,textShadowColor:'rgba(0,0,0,.4)',anchor:'center',align:'center',
+          formatter:function(v){var p=total>0?Math.round(v/total*100):0;return p<6?'':v+'\n'+p+'%';}}
+      }}
+  });
+  // catatan kategori
+  var nC;
+  if(topPct>=60) nC=secNote('warn','⚠️','Kategori "'+esc(top[0])+'" mendominasi '+topPct+'% ('+top[1]+' dari '+total+'). Ketergantungan tinggi pada satu kategori — diversifikasi sumber leads disarankan.');
+  else if(entries.length>=4&&topPct<=35) nC=secNote('ok','✅','Distribusi sehat: '+entries.length+' kategori aktif, terbesar "'+esc(top[0])+'" hanya '+topPct+'%.');
+  else nC=secNote('info','📋',entries.length+' kategori aktif. Terbesar: "'+esc(top[0])+'" ('+topPct+'% dari '+total+' survey).');
+  document.getElementById('note-jasa-cat').innerHTML=nC;
+
+  // daftar breakdown
+  document.getElementById('jasa-cat-list').innerHTML=entries.map(function(e,i){
+    var p=total?Math.round(e[1]/total*100):0, col=colors[i];
+    return '<div class="jcat-item"><div class="jcat-dot" style="background:'+col+'"></div><div class="jcat-name">'+esc(e[0])+'</div>'
+      +'<div class="jcat-bar"><div class="jcat-fill" style="width:'+p+'%;background:'+col+'"></div></div>'
+      +'<div class="jcat-pct">'+p+'%</div><div class="jcat-cnt">'+e[1].toLocaleString('id-ID')+'</div></div>';
+  }).join('');
+}
+
+// ── KONTRIBUSI META ADS = kontribusi Leads Baru (Breakdown Jasa, ikut dropdown periode) ──
+// Leads baru = survey berkategori "Leads" (dari iklan, langsung survey)
+//            + "Follow Up bulan ini" (lead bulan ini yang di-follow up dulu, survey tetap bulan ini).
+// Kategori lain (mis. follow up bulan lalu) = bukan leads baru. Kategori diisi manual oleh CS;
+// dashboard hanya mencocokkan nama (huruf besar/kecil & tanda baca diabaikan).
+function jasaCatKey(s){
+  var n=String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+  if(n==='leads'||n==='lead') return 'leads';
+  if(/^follow ?up bulan ini$/.test(n)) return 'fu';
+  return '';
+}
+function renderJasaLeadsBaru(cur,periodLabel,isCurrent){
+  var box=document.getElementById('kpi-jlb'); if(!box) return;
+  var total=cur.length, nL=0, nF=0, other={};
+  cur.forEach(function(r){
+    var k=jasaCatKey(r.cat);
+    if(k==='leads') nL++; else if(k==='fu') nF++; else other[r.cat]=(other[r.cat]||0)+1;
+  });
+  var nB=nL+nF, nO=total-nB;
+  var f=function(n){return n.toLocaleString('id-ID');};
+  var pc=function(n){return total>0?(n/total*100).toFixed(1).replace('.',',')+'%':'—';};
+  document.getElementById('jlb-src').textContent='Sumber: Data Deals Survey · periode: '+periodLabel+(isCurrent?' (bulan berjalan)':'')+' · mengikuti pilihan periode';
+  function card(ico,lbl,val,sub){return '<div class="kpi-card"><span class="kpi-ico">'+ico+'</span><span class="kpi-lbl">'+lbl+'</span><span class="kpi-val">'+esc(String(val))+'</span><span class="kpi-sub">'+sub+'</span></div>';}
+  box.innerHTML=
+    card('🌱','Survey Leads Baru',total?f(nB):'—',total?'Leads + Follow Up bulan ini':'Belum ada survey')+
+    card('📊','Kontribusi Leads Baru',total?pc(nB):'—',total?f(nB)+' dari '+f(total)+' survey':'Belum ada survey')+
+    card('📣','Leads (langsung survey)',total?f(nL):'—',total?pc(nL)+' dari total survey':'')+
+    card('🔁','Follow Up bulan ini',total?f(nF):'—',total?pc(nF)+' dari total survey':'');
+
+  var bar=document.getElementById('jlb-bar'), lg=document.getElementById('jlb-legend');
+  document.getElementById('jlb-badge').textContent=total?pc(nB)+' leads baru':'—';
+  if(!total){ bar.innerHTML=''; lg.innerHTML=''; }
+  else{
+    var seg=function(n,c){return n>0?'<div class="jlb-seg" style="width:'+(n/total*100)+'%;background:'+c+'"></div>':'';};
+    bar.innerHTML=seg(nL,'#F77625')+seg(nF,'#F5C518')+seg(nO,'#C9CCD6');
+    var dot=function(c,t,n){return '<span><i style="background:'+c+'"></i>'+t+': <b>'+f(n)+'</b> ('+pc(n)+')</span>';};
+    lg.innerHTML=dot('#F77625','Leads',nL)+dot('#F5C518','Follow Up bulan ini',nF)+dot('#C9CCD6','Lainnya (bukan leads baru)',nO);
+  }
+
+  // catatan: transparansi soal pencocokan nama kategori
+  var oth=Object.keys(other).map(function(k){return [k,other[k]];}).sort(function(a,b){return b[1]-a[1];});
+  var othTxt=oth.map(function(o){return '"'+esc(o[0])+'" ('+o[1]+')';}).join(', ');
+  var n;
+  if(!total) n=secNote('info','📊','Belum ada survey untuk '+periodLabel+'.');
+  else if(!nB) n=secNote('warn','⚠️','Tidak ada survey berkategori "Leads" atau "Follow Up bulan ini" di '+periodLabel+'. Kalau seharusnya ada, cek penulisan kategori di sheet. Kategori yang terbaca: '+othTxt+'.');
+  else n=secNote('info','ℹ️','Dihitung sebagai leads baru: kategori "Leads" dan "Follow Up bulan ini". Dihitung bukan leads baru: '+(oth.length?othTxt:'tidak ada kategori lain')+'. Kategori diisi manual oleh CS, jadi angka ini sebaik ketelitian input mereka.');
+  document.getElementById('note-jlb').innerHTML=n;
+}
+
+// ── RASIO KONTRIBUSI LEADS TERHADAP LEAD MASUK (Breakdown Jasa, ikut dropdown periode) ──
+// Pembilang : survey berkategori "Leads" + "Follow Up bulan ini" (sama dengan definisi leads baru di atas)
+// Penyebut  : Lead Masuk periode yang sama (app Leads Jasa, Dengan + Tanpa Kode)
+// Lead Masuk hanya tercatat sejak tanggal lead pertama di app Leads Jasa. Survey sebelum tanggal itu
+// tidak dihitung di rasio ini, supaya pembilang dan penyebut mencakup rentang waktu yang sama.
+function jlrDay(d){var x=d instanceof Date?d:new Date(d);if(isNaN(x))return '';return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');}
+function renderJasaLeadRatio(cur,sel,isAll,periodLabel,isCurrent){
+  var box=document.getElementById('kpi-jlb'); if(!box) return;
+  var f=function(n){return n.toLocaleString('id-ID');};
+  var pt=function(n,d){return (n/d*100).toFixed(1).replace('.',',')+'%';};
+  function card(ico,lbl,val,sub){return '<div class="kpi-card"><span class="kpi-ico">'+ico+'</span><span class="kpi-lbl">'+lbl+'</span><span class="kpi-val">'+esc(String(val))+'</span><span class="kpi-sub">'+sub+'</span></div>';}
+  var L=D.jasa_lead||null, now=nowYM();
+  var lead=null, first=null, why='', msgs=[];
+  if(!L||!L.ok){ why='Lead Masuk gagal dimuat'; msgs.push(secNote('bad','❌','Lead Masuk gagal dimuat'+(L&&L.err?': '+esc(L.err):'')+'. Rasio belum bisa dihitung.')); }
+  else if(!L.byYm){
+    // cache lama (belum menyimpan lead per bulan): hanya bulan berjalan yang bisa dipakai sampai Refresh
+    if(!isAll&&sel===now&&L.ym===now) lead=L.total; else { why='Tekan Refresh untuk memuat Lead Masuk'; msgs.push(secNote('info','ℹ️','Data Lead Masuk periode ini belum termuat. Tekan tombol Refresh.')); }
+  } else {
+    first=L.first||null;
+    if(isAll){ lead=0; Object.keys(L.byYm).forEach(function(k){lead+=L.byYm[k];}); }
+    else lead=L.byYm[sel]||0;
+  }
+  // pembilang, dibatasi ke rentang yang punya data Lead Masuk
+  var nL=0,nF=0,skipped=0;
+  cur.forEach(function(r){
+    if(first&&jlrDay(r.dt)<first){ var kk=jasaCatKey(r.cat); if(kk) skipped++; return; }
+    var k=jasaCatKey(r.cat); if(k==='leads') nL++; else if(k==='fu') nF++;
+  });
+  var nB=nL+nF, ok=(lead!==null&&lead>0);
+  if(lead===0){ why=first&&!isAll&&sel<first.slice(0,7)?'Lead Masuk baru tercatat sejak '+dLabelID(first):'Belum ada lead di periode ini'; }
+  var sinceTxt=first?' · tercatat sejak '+dLabelID(first):'';
+  var rc=card('🎯','Rasio Kontribusi Leads',ok?pt(nB,lead):'—',ok?f(nB)+' dari '+f(lead)+' Lead Masuk'+(isAll?sinceTxt:''):(why||'Lead Masuk belum terbaca'));
+  // satu kartu di grid "Komposisi survey", persis setelah "Kontribusi Leads Baru"
+  var old=box.querySelector('[data-jlr]'); if(old) old.remove();
+  var tmp=document.createElement('div'); tmp.innerHTML=rc; var el=tmp.firstChild; el.setAttribute('data-jlr','1');
+  var kids=box.children; if(kids.length>=2) kids[1].insertAdjacentElement('afterend',el); else box.appendChild(el);
+  if(ok){
+    if(nB>lead) msgs.push(secNote('warn','⚠️','Rasio di atas 100%: survey berkategori Leads + Follow Up bulan ini ('+f(nB)+') lebih banyak dari Lead Masuk ('+f(lead)+'). Cek apakah lead sudah diinput lengkap di app Leads Jasa, atau kategori survey salah diisi.'));
+    if(!nB) msgs.push(secNote('warn','⚠️','Ada '+f(lead)+' Lead Masuk tapi tidak ada survey berkategori "Leads" atau "Follow Up bulan ini" di '+periodLabel+'. Kalau seharusnya ada, cek penulisan kategori di sheet.'));
+    if(first&&(isAll||sel===first.slice(0,7))) msgs.push(secNote('info','ℹ️','Lead Masuk baru tercatat sejak '+dLabelID(first)+'.'+(skipped?' '+f(skipped)+' survey sebelum tanggal itu tidak dihitung di rasio ini.':' Survey sebelum tanggal itu tidak dihitung di rasio ini.')));
+  }
+  return {msgs:msgs,ok:ok};
+}
+function dLabelID(t){var a=String(t).split('-');return parseInt(a[2],10)+' '+MONTHS_ID[parseInt(a[1],10)-1].slice(0,3)+' '+a[0];}
+
+// ── COST PER SURVEY (Breakdown Jasa, ikut dropdown periode) ──
+// = Realisasi Biaya Iklan Proyek (Kumasindo, akun 06.1301) ÷ survey "Leads" + "Follow Up bulan ini"
+// Realisasi per bulan dibaca dari baris akun yang sama dengan Target Budget per Pekan (kolom Realisasi tiap bulan).
+// Semua Data: hanya bulan yang Realisasinya terisi; survey di bulan lain tidak ikut dihitung supaya pembilang & penyebut sejajar.
+function renderJasaCostPerSurvey(cur,sel,isAll,periodLabel,isCurrent){
+  var box=document.getElementById('kpi-jlb'); if(!box) return {msgs:[],ok:false};
+  var f=function(n){return n.toLocaleString('id-ID');};
+  function card(ico,lbl,val,sub){return '<div class="kpi-card"><span class="kpi-ico">'+ico+'</span><span class="kpi-lbl">'+lbl+'</span><span class="kpi-val">'+esc(String(val))+'</span><span class="kpi-sub">'+sub+'</span></div>';}
+  var A=(D.ads&&D.ads.proyek)||null, now=nowYM(), byYm=null, msgs=[], why='', months=[];
+  if(!A) why='Realisasi iklan belum terbaca';
+  else if(A.byYm) byYm=A.byYm;
+  else if(A.ym===now){ byYm={}; byYm[now]=A.real||0; }   // cache lama: hanya bulan berjalan sampai Refresh
+  else why='Realisasi iklan belum terbaca';
+  if(byYm){
+    if(isAll) months=Object.keys(byYm).filter(function(k){return byYm[k]>0&&k<=now;}).sort();
+    else months=(byYm[sel]>0)?[sel]:[];
+    if(!months.length){
+      why=(A&&!A.byYm&&!isAll&&sel!==now)?'Tekan Refresh untuk memuat Realisasi':'Realisasi iklan '+periodLabel+' belum ada di sheet';
+    }
+  }
+  var real=0, nB=0, outside=0;
+  months.forEach(function(k){real+=byYm[k];});
+  cur.forEach(function(r){var k=jasaCatKey(r.cat); if(!k) return; if(months.indexOf(r.ym)>=0) nB++; else outside++;});
+  var ok=(months.length>0&&nB>0);
+  var val='—', sub=why;
+  if(months.length&&!nB) sub='Belum ada survey Leads / Follow Up bulan ini';
+  if(ok){ val='Rp '+f(Math.round(real/nB)); sub='Rp '+f(Math.round(real))+' ÷ '+f(nB)+' survey Leads + Follow Up bulan ini'+(isAll?' · '+months.length+' bulan':''); }
+  var el=document.createElement('div'); el.innerHTML=card('🧾','Cost Per Survey',val,sub); el=el.firstChild; el.setAttribute('data-jcs','1');
+  var old=box.querySelector('[data-jcs]'); if(old) old.remove();
+  box.appendChild(el);
+  if(A&&A.codeOk===false) msgs.push(secNote('warn','⚠️','Kode akun di baris Biaya Iklan Proyek bukan 06.1301. Cek baris sheet yang dibaca, karena Realisasi bisa salah akun.'));
+  if(isAll&&months.length&&outside) msgs.push(secNote('info','ℹ️',f(outside)+' survey Leads / Follow Up bulan ini berada di bulan tanpa data Realisasi, jadi tidak dihitung di Cost Per Survey.'));
+  return {msgs:msgs,ok:ok};
+}
+
+// ── PIPELINE BISNIS JASA (bulan berjalan, TIDAK ikut dropdown periode) ──
+// Lead Masuk  : app Leads Jasa (Apps Script, action=range) — jumlah baris lead bulan ini
+// Closing Survey: Data Deals Survey bulan ini (D.jasa)
+// Closing Deal  : tab "Performa Bulanan", kolom D (Jumlah Deals), baris nama bulan berjalan
+var JASA_LEADS_URL='https://script.google.com/macros/s/AKfycbxSbswMK8dkhfj1nzq_huVEAr_igLsCkzQcxHmkPw2mqoxCaXnc_msRyuz1axWDBQQMJQ/exec';
+var JASA_LEADS_TOKEN='leadsjasa';
+
+function fetchJasaLeads(){
+  // Seluruh riwayat lead (bukan cuma bulan ini) supaya rasio bisa mengikuti dropdown periode.
+  // byYm = jumlah lead per bulan, first = tanggal lead pertama yang tercatat.
+  var ym=nowYM(), p=ym.split('-'), y=+p[0], m=+p[1];
+  var last=new Date(y,m,0).getDate();
+  var from='2020-01-01', to=ym+'-'+String(last).padStart(2,'0');
+  var url=JASA_LEADS_URL+'?action=range&token='+encodeURIComponent(JASA_LEADS_TOKEN)+'&from='+from+'&to='+to+'&cb='+Date.now();
+  var ctl=(typeof AbortController!=='undefined')?new AbortController():null;
+  var timer=setTimeout(function(){if(ctl)ctl.abort();},20000);
+  return fetch(url,ctl?{signal:ctl.signal}:{}).then(function(r){return r.json();}).then(function(j){
+    clearTimeout(timer);
+    if(!j||!j.ok) throw new Error((j&&j.error)||'Apps Script Leads Jasa menolak permintaan');
+    if(!j.rows) throw new Error('Apps Script Leads Jasa belum versi terbaru (action range belum ada)');
+    var byYm={}, first=null;
+    j.rows.forEach(function(r){
+      var t=String(r.tanggal||'').slice(0,10); if(!/^\d{4}-\d{2}-\d{2}$/.test(t)) return;
+      var k=t.slice(0,7); byYm[k]=(byYm[k]||0)+1;
+      if(first===null||t<first) first=t;
+    });
+    console.log('[Jasa Lead] bulan',ym,'total lead =',byYm[ym]||0,'| tercatat sejak',first,'| bulan:',Object.keys(byYm).length);
+    return {ym:ym,ok:true,total:byYm[ym]||0,byYm:byYm,first:first};
+  }).catch(function(e){clearTimeout(timer);throw e;});
+}
+
+function parseJasaDeal(table){
+  var NAME=MONTHS_ID[parseInt(nowYM().split('-')[1],10)-1].toLowerCase();
+  var found=false, deals=0;
+  (table.rows||[]).forEach(function(r){
+    if(found) return;
+    var a=r.c&&r.c[0]&&r.c[0].v; if(a===null||a===undefined) return;
+    if(String(a).trim().toLowerCase()!==NAME) return;
+    var d=r.c[3]&&r.c[3].v;
+    found=true; deals=parseNumStr(d===null||d===undefined?0:d);
+  });
+  console.log('[Jasa Deal] baris',NAME,'ditemukan=',found,'| Jumlah Deals (kol D)=',deals,'| baris tabel=',(table.rows||[]).length);
+  return {ym:nowYM(),found:found,deals:deals};
+}
+
+function renderPipeline(){
+  var el=document.getElementById('kpi-pipeline'); if(!el) return;
+  var ym=nowYM();
+  var L=D.jasa_lead&&D.jasa_lead.ym===ym?D.jasa_lead:null;
+  var DL=D.jasa_deal&&D.jasa_deal.ym===ym?D.jasa_deal:null;
+  var lead=(L&&L.ok)?L.total:null;
+  var survey=(D.jasa||[]).filter(function(r){return r.ym===ym;}).length;
+  var surveyOk=!D.jasa_err||(D.jasa||[]).length>0;
+  var deal=(DL&&DL.found)?DL.deals:null;
+
+  document.getElementById('pipe-src').textContent='Bulan berjalan: '+ymLabel(ym)+' — tidak terpengaruh pilihan periode di bawah.';
+
+  function pctTxt(n,d){ return (n/d*100).toFixed(1).replace('.',',')+'%'; }
+  function card(ico,lbl,val,sub){return '<div class="kpi-card"><span class="kpi-ico">'+ico+'</span><span class="kpi-lbl">'+lbl+'</span><span class="kpi-val">'+esc(String(val))+'</span><span class="kpi-sub">'+sub+'</span></div>';}
+  var nf=function(n){return n.toLocaleString('id-ID');};
+
+  // Rasio Survey = Closing Survey ÷ Lead Masuk ; Rasio Deal = Closing Deal ÷ Closing Survey
+  var rs=null, rsSub='Closing Survey ÷ Lead Masuk';
+  if(lead===null) rsSub='Lead Masuk belum terbaca';
+  else if(lead===0) rsSub='Belum ada lead bulan ini';
+  else if(surveyOk){ rs=pctTxt(survey,lead); rsSub='Closing Survey ÷ Lead Masuk ('+nf(survey)+' ÷ '+nf(lead)+')'; }
+  var rd=null, rdSub='Closing Deal ÷ Closing Survey';
+  if(deal===null) rdSub='Closing Deal belum terbaca';
+  else if(survey===0) rdSub='Belum ada survey bulan ini';
+  else { rd=pctTxt(deal,survey); rdSub='Closing Deal ÷ Closing Survey ('+nf(deal)+' ÷ '+nf(survey)+')'; }
+
+  el.innerHTML=
+    card('📥','Lead Masuk',lead===null?'—':nf(lead),lead===null?'Gagal dimuat dari Leads Jasa':'Leads Jasa · Dengan + Tanpa Kode')+
+    card('📋','Closing Survey',surveyOk?nf(survey):'—',surveyOk?'Data Deals Survey':'Gagal dimuat')+
+    card('🤝','Closing Deal',deal===null?'—':nf(deal),deal===null?'Gagal dimuat dari Performa Bulanan':'Performa Bulanan · Jumlah Deals')+
+    card('🎯','Rasio Survey',rs===null?'—':rs,rsSub)+
+    card('🏁','Rasio Deal',rd===null?'—':rd,rdSub);
+
+  // catatan
+  var msgs=[];
+  if(L===null||!L.ok) msgs.push(secNote('bad','❌','Lead Masuk gagal dimuat'+(D.jasa_lead&&D.jasa_lead.err?': '+esc(D.jasa_lead.err):'')+'. Rasio Survey belum bisa dihitung.'));
+  if(DL===null||!DL.found) msgs.push(secNote('bad','❌','Closing Deal tidak terbaca: baris "'+MONTHS_ID[parseInt(ym.split('-')[1],10)-1]+'" di tab Performa Bulanan tidak ditemukan atau sheet tidak bisa diakses'+(D.jasa_deal&&D.jasa_deal.err?' ('+esc(D.jasa_deal.err)+')':'')+'.'));
+  if(!msgs.length){
+    var warn=(rs!==null&&survey>lead)||(rd!==null&&deal>survey);
+    msgs.push(secNote(warn?'warn':'info',warn?'⚠️':'ℹ️',(warn?'Ada rasio di atas 100%. ':'')+'Rasio ini membandingkan jumlah kejadian di bulan yang sama, bukan nasib kelompok yang sama: survey dan deal bulan ini bisa berasal dari lead atau survey bulan lalu. Di awal bulan angkanya bisa melompat jauh.'));
+  }
+  document.getElementById('note-pipeline').innerHTML=msgs.join('');
+}
+
+// ── JUMLAH NOTA HARIAN + TREND + IDEAL ─────────────────
+// Sumber: REPORT V.2 "Data Harian Pelanggan" — A = tanggal, I = JUMLAH nota
+// (Umum+Tukang+Proyek). Ideal harian = Nota Ideal (KESIMPULAN C26) ÷ Hari Kerja,
+// sama dengan "Nota/hari" di sheet. Trend = regresi linier dari hari-hari
+// yang SUDAH LENGKAP (hari ini dikeluarkan karena datanya belum penuh).
+function renderNotaChart(d){
+  var tc='#7A7E8A', grid='rgba(0,0,0,.05)';
+  var badge=document.getElementById('chart-badge-nota');
+  var note=document.getElementById('note-nota');
+  var cv=document.getElementById('chart-nota');
+  destroyChart('chart-nota');
+  if(!cv) return;
+
+  var rows=(D.data_pelanggan||[]).map(function(r){
+    var dt=r.date instanceof Date?r.date:new Date(r.date);
+    return {date:dt,nota:r.nota||0};
+  }).filter(function(r){
+    return !isNaN(r.date)&&(r.date.getFullYear()+'-'+String(r.date.getMonth()+1).padStart(2,'0'))===d.ym;
+  }).sort(function(a,b){return a.date-b.date;});
+
+  if(!rows.length){
+    cv.parentNode.style.display='none';
+    badge.textContent='— belum ada data';
+    note.innerHTML='<div class="sec-note warn" style="margin:0"><span class="sec-note-ico">⚠️</span><span>Belum ada data nota harian untuk '+ymLabel(d.ym)+' (REPORT V.2, kolom I).</span></div>';
+    return;
+  }
+  cv.parentNode.style.display='block';
+
+  // hari berjalan = hari ini (data belum lengkap)
+  var now=new Date(), todayKey=now.getFullYear()+'-'+now.getMonth()+'-'+now.getDate();
+  var isPartial=rows.map(function(r){
+    return d.isCurrentMonth&&(r.date.getFullYear()+'-'+r.date.getMonth()+'-'+r.date.getDate())===todayKey;
+  });
+
+  var labels=rows.map(function(r){return String(r.date.getDate()).padStart(2,'0')+'/'+String(r.date.getMonth()+1).padStart(2,'0');});
+  var vals=rows.map(function(r){return r.nota;});
+
+  // Ideal per hari
+  var ideal=0;
+  if(d.nota_ideal_c26>0&&d.hari_kerja>0) ideal=d.nota_ideal_c26/d.hari_kerja;
+  else if(d.target_harian>0&&d.aov_card>0) ideal=d.target_harian/d.aov_card;
+
+  // Regresi linier (x = urutan hari kerja) — hanya hari lengkap
+  var xs=[],ys=[];
+  vals.forEach(function(v,i){ if(!isPartial[i]){xs.push(i);ys.push(v);} });
+  var slope=0,icpt=0,hasTrend=xs.length>=3;
+  if(hasTrend){
+    var n=xs.length,sx=0,sy=0,sxy=0,sxx=0;
+    for(var i=0;i<n;i++){sx+=xs[i];sy+=ys[i];sxy+=xs[i]*ys[i];sxx+=xs[i]*xs[i];}
+    var den=n*sxx-sx*sx;
+    if(den!==0){slope=(n*sxy-sx*sy)/den;icpt=(sy-slope*sx)/n;} else hasTrend=false;
+  }
+  var trend=hasTrend?vals.map(function(_,i){return Math.max(0,+(icpt+slope*i).toFixed(2));}):[];
+
+  var fullVals=ys;
+  var avg=fullVals.length?fullVals.reduce(function(a,b){return a+b;},0)/fullVals.length:0;
+  var below=ideal>0?fullVals.filter(function(v){return v<ideal;}).length:0;
+
+  badge.textContent=fullVals.length+' hari lengkap'+(isPartial.some(function(x){return x;})?' + hari ini':'');
+
+  var barBg=vals.map(function(_,i){return isPartial[i]?'rgba(255,199,44,.35)':'rgba(255,199,44,.92)';});
+  var barBd=vals.map(function(_,i){return isPartial[i]?'#E0A800':'#E0A800';});
+  var datasets=[{
+    type:'bar',label:'Jumlah Nota',data:vals,
+    backgroundColor:barBg,borderColor:barBd,borderWidth:1,borderRadius:6,order:3,
+    datalabels:{display:true,anchor:'end',align:'end',offset:0,color:'#1F2128',font:{size:9,weight:'700'},formatter:function(v){return v;}}
+  }];
+  if(hasTrend) datasets.push({
+    type:'line',label:'Trend',data:trend,
+    borderColor:'#1F2128',borderWidth:2.5,pointRadius:0,fill:false,tension:0,order:1,
+    datalabels:{display:false}
+  });
+  if(ideal>0) datasets.push({
+    type:'line',label:'Ideal ('+ideal.toFixed(1).replace('.',',')+' nota/hari)',data:labels.map(function(){return +ideal.toFixed(2);}),
+    borderColor:'#16A34A',borderDash:[6,4],borderWidth:2,pointRadius:0,fill:false,tension:0,order:2,
+    datalabels:{display:false}
+  });
+
+  new Chart(cv.getContext('2d'),{
+    type:'bar',
+    data:{labels:labels,datasets:datasets},
+    options:{
+      responsive:true,maintainAspectRatio:false,
+      layout:{padding:{top:14}},
+      plugins:{
+        legend:{position:'bottom',labels:{font:{size:10},boxWidth:14,padding:10,color:tc}},
+        tooltip:{callbacks:{label:function(c){
+          if(c.dataset.label==='Trend')return' Trend: '+c.parsed.y.toFixed(1).replace('.',',')+' nota';
+          if(c.dataset.label.indexOf('Ideal')===0)return' Ideal: '+ideal.toFixed(1).replace('.',',')+' nota';
+          return' Nota: '+c.parsed.y+(isPartial[c.dataIndex]?' (hari berjalan, belum lengkap)':'');
+        }}}
+      },
+      scales:{
+        x:{grid:{color:grid},ticks:{color:tc,font:{size:9},maxTicksLimit:16}},
+        y:{grid:{color:grid},ticks:{color:tc,font:{size:9},precision:0},beginAtZero:true}
+      }
+    }
+  });
+
+  // Narasi singkat
+  var f1=function(x){return x.toFixed(1).replace('.',',');};
+  var msg='Rata-rata <b>'+f1(avg)+' nota/hari</b> (hari lengkap)';
+  if(ideal>0){
+    var pc=Math.round(avg/ideal*100);
+    msg+=' vs ideal <b>'+f1(ideal)+'</b> → <b>'+pc+'%</b> dari ideal; <b>'+below+' dari '+fullVals.length+' hari</b> di bawah ideal.';
+  } else {
+    msg+='. Nota ideal belum terbaca dari KESIMPULAN, jadi garis ideal tidak ditampilkan.';
+  }
+  var cls='info';
+  if(hasTrend){
+    var delta=slope*(xs.length-1);
+    if(Math.abs(slope)<0.1){ msg+=' Trend <b>datar</b>.'; }
+    else if(slope>0){ msg+=' Trend <b>naik</b> ±'+f1(slope)+' nota per hari kerja (sekitar '+f1(Math.abs(delta))+' nota dari awal ke akhir bulan).'; cls=(ideal>0&&avg<ideal)?'warn':'ok'; }
+    else { msg+=' Trend <b>turun</b> ±'+f1(Math.abs(slope))+' nota per hari kerja (sekitar '+f1(Math.abs(delta))+' nota dari awal ke akhir bulan).'; cls='bad'; }
+  } else {
+    msg+=' Trend belum bisa dihitung (butuh minimal 3 hari lengkap).';
+  }
+  if(ideal>0&&cls==='info') cls=avg>=ideal?'ok':'warn';
+  if(isPartial.some(function(x){return x;})) msg+=' <br><span style="opacity:.8">Batang pucat = hari ini, datanya belum lengkap, tidak dihitung ke rata-rata dan trend.</span>';
+  note.innerHTML='<div class="sec-note '+cls+'" style="margin:0"><span class="sec-note-ico">🧾</span><span>'+msg+'</span></div>';
+}
+
+// ── OMZET REAL & DEAL SALES PER PEKAN ──────────────────
+// Pekan = Senin s/d Sabtu (6 hari kerja), Minggu SELALU dikecualikan
+// (toko tutup). Pekan 1 SELALU mulai dari tanggal 1 bulan itu, apapun
+// harinya, sampai Sabtu pertama yang ketemu — jadi pekan 1 bisa lebih
+// pendek dari 6 hari kalau tanggal 1 gak jatuh di hari Senin. Pekan
+// berikutnya baru full Senin-Sabtu. Ini otomatis nyesuaian di bulan
+// apapun, gak hardcode ke September doang.
+function getWeekBucket(date){
+  var day=date.getDate();
+  var dow=date.getDay(); // 0=Minggu,1=Senin,...,6=Sabtu
+  if(dow===0) return -1; // Minggu, dikecualikan dari pekan manapun
+
+  var firstDow=new Date(date.getFullYear(),date.getMonth(),1).getDay();
+  var firstSaturday = firstDow===6 ? 1 : firstDow===0 ? 7 : 1+(6-firstDow);
+
+  if(day<=firstSaturday) return 1;
+
+  var offset=day-firstSaturday; // hari ke berapa setelah pekan 1 berakhir
+  return 2+Math.floor((offset-2)/7);
+}
+
+function renderWeeklyChart(d){
+  var rows=getPelangganMonth(d.ym);
+  destroyChart('chart-weekly');
+  if(!rows.length){
+    document.getElementById('weekly-empty').style.display='block';
+    document.getElementById('chart-weekly').style.display='none';
+    return;
+  }
+  document.getElementById('weekly-empty').style.display='none';
+  document.getElementById('chart-weekly').style.display='block';
+
+  // Minggu (dow=0) otomatis gak pernah masuk sini (getWeekBucket = -1)
+  var weekMap={};
+  rows.forEach(function(r){
+    var wk=getWeekBucket(r.date);
+    if(wk<0) return;
+    if(!weekMap[wk]) weekMap[wk]={pel:0,hari:0};
+    weekMap[wk].hari+=1;
+    weekMap[wk].pel+=r.jumlah;
+  });
+  var weekNums=Object.keys(weekMap).map(Number).sort(function(a,b){return a-b;});
+  var labels=weekNums.map(function(w){return 'Pekan '+w+' ('+weekMap[w].hari+' hari)';});
+  var dataPelanggan=weekNums.map(function(w){return weekMap[w].pel;});
+
+  // ── Target Pekanan (garis putus-putus) — pakai Target Harian yang
+  // STABIL (Target Perusahaan ÷ Total Hari Aktif Sebulan), BUKAN
+  // Target Harian yang di section Efisiensi Marketing (itu berubah
+  // tiap hari karena dibagi hari yang UDAH berlalu). Dikali jumlah
+  // hari beneran di tiap pekan, biar Pekan 1 yang lebih pendek juga
+  // dapet target yang proporsional.
+  var targetHarianStabil = d.hari_aktif_perusahaan>0 ? (d.target_perusahaan/d.hari_aktif_perusahaan) : 0;
+  var dataTargetPekan = weekNums.map(function(w){return Math.round(targetHarianStabil*weekMap[w].hari);});
+  var hasTarget = targetHarianStabil>0;
+
+  var ctx=document.getElementById('chart-weekly').getContext('2d');
+  var datasets=[
+    {type:'bar',label:'Omset Pelanggan (Umum+Tukang+Proyek)',data:dataPelanggan,backgroundColor:'#FFC72C',borderRadius:8,order:2},
+  ];
+  if(hasTarget){
+    datasets.push({type:'line',label:'Target Pekan',data:dataTargetPekan,borderColor:'#1F2128',borderDash:[6,4],borderWidth:2,pointRadius:3,pointBackgroundColor:'#1F2128',tension:0,fill:false,order:1});
+  }
+  new Chart(ctx,{
+    type:'bar',
+    data:{labels:labels,datasets:datasets},
+    options:{responsive:true,maintainAspectRatio:false,
+      plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:10}}},datalabels:{display:false}},
+      scales:{y:{beginAtZero:true,ticks:{callback:function(v){return fmt(v);}}}}}
+  });
+}
+
+
+function getPrevMonth(ym){
+  var p=ym.split('-');var y=+p[0],m=+p[1];
+  m--;if(m<1){m=12;y--;}
+  return y+'-'+String(m).padStart(2,'0');
+}
+
+function formatInputOnBlur(id){
+  var el=document.getElementById(id);
+  var raw=+el.value.replace(/\./g,'').replace(/[^0-9]/g,'')||0;
+  el.value=raw>0?raw.toLocaleString('id-ID'):'';
+}
+
+// ── EXPORT CSV ────────────────────────────────────────
+function csvRow(arr){
+  return arr.map(function(v){
+    var s=String(v===null||v===undefined?'':v);
+    return'"'+s.replace(/"/g,'""')+'"';
+  }).join(',')+'\n';
+}
+
+function exportData(){
+  if(!D.loaded){alert('Data belum selesai dimuat. Tunggu sebentar lalu coba lagi.');return;}
+  var d=getMonthData(SEL_MONTH);
+  var rows='';
+
+  // ── SECTION 1: RINGKASAN KPI ──────────────────────
+  rows+=csvRow(['RINGKASAN EKSEKUTIF — '+ymLabel(SEL_MONTH),'','']);
+  rows+=csvRow(['Metrik','Nilai','Keterangan']);
+  rows+=csvRow(['Target Omzet',d.target,'Dari Forecast / Input Manual']);
+  rows+=csvRow(['Omzet Real',d.omset_real,'Dari Sheet DASHBOARD']);
+  rows+=csvRow(['Deal Sales',d.deal_sales,'Dari Sheet DASHBOARD']);
+  rows+=csvRow(['Pencapaian (%)',d.achievement_pct+'%','Omzet Real / Target']);
+  rows+=csvRow(['Gap Omzet',d.gap_omzet,'Target - Omzet Real']);
+  rows+=csvRow(['Hari Kerja',d.hari_kerja,'Dari Sheet DASHBOARD']);
+  rows+=csvRow(['Target Harian',d.target_harian,'Target / Hari Kerja']);
+  rows+=csvRow(['','','']);
+
+  // ── SECTION 2: TRANSAKSI & LEADS ──────────────────
+  rows+=csvRow(['TRANSAKSI & LEADS','','']);
+  rows+=csvRow(['Metrik','Nilai','Keterangan']);
+  rows+=csvRow(['Jumlah Transaksi (Nota)',d.transaksi,'SUM harian dari PIVOT col E']);
+  rows+=csvRow(['Average Order Value',d.aov,'Omzet Real / Jumlah Transaksi']);
+  rows+=csvRow(['Total Leads Masuk',d.total_leads_masuk,'Leads TDK + Offline Tx']);
+  rows+=csvRow(['  → Leads WA/TDK',d.leads.total,'Dari Database TDK']);
+  rows+=csvRow(['  → Pembeli Offline',d.offline_tx,'Transaksi - Beli TDK']);
+  rows+=csvRow(['Closing Rate (Nota ÷ Traffic)',d.cr_traffic!==null?d.cr_traffic+'%':'—',d.cr_traffic!==null?(d.crNota+' Jumlah Nota ÷ '+d.crTraffic+' Traffic (Chat New + Existing + Leads Offline), '+d.crDays+' hari'+(d.crPartial?' — DATA SEBAGIAN: baru '+d.crDays+' dari '+d.crNotaDays+' hari punya data traffic':'')+(d.crAdMiss>0?'; Leads Offline kosong di '+d.crAdMiss+' hari':'')):'Belum ada data Traffic / Nota harian']);
+  rows+=csvRow(['  → Rasio Beli TDK (WA/TDK)',d.cr_online+'%','Beli TDK / Leads TDK (status manual CS)']);
+  rows+=csvRow(['  → CR Offline',d.cr_offline?'100%':'—','Walk-in = langsung beli']);
+  rows+=csvRow(['','','']);
+
+  // ── SECTION 3: LEADS BREAKDOWN (TDK) ──────────────
+  rows+=csvRow(['LEADS BREAKDOWN (DATABASE TDK)','','']);
+  rows+=csvRow(['Status','Jumlah','% dari Leads TDK']);
+  var lt=d.leads.total||1;
+  rows+=csvRow(['Beli (Closing)',d.leads.beli,pct(d.leads.beli,lt)+'%']);
+  rows+=csvRow(['Tanya (Belum Closing)',d.leads.tanya,pct(d.leads.tanya,lt)+'%']);
+  rows+=csvRow(['Tidak Tanya Tidak Beli (TTB)',d.leads.ttb,pct(d.leads.ttb,lt)+'%']);
+  rows+=csvRow(['Follow Up (Kol K)',d.leads.follow_up,pct(d.leads.follow_up,lt)+'%']);
+  rows+=csvRow(['Diarsipkan (Kol K)',d.leads.arsip,pct(d.leads.arsip,lt)+'%']);
+  rows+=csvRow(['Total',d.leads.total,'100%']);
+  rows+=csvRow(['','','']);
+
+  // ── SECTION 4: MARKETING COST ─────────────────────
+  rows+=csvRow(['MARKETING & ROAS','','']);
+  rows+=csvRow(['Metrik','Nilai','Keterangan']);
+  rows+=csvRow(['Biaya Iklan',d.actual_spend,d.actual_spend?'Dari tab toko (06.1107)':'Belum ada data']);
+  rows+=csvRow(['ROAS / MER',d.roas?d.roas+'x':'—','Deal Sales / Biaya Iklan'+(roasBadge('toko',d.roas)?' — '+roasBand('toko',d.roas).lbl:'')]);
+  rows+=csvRow(['Cost per Lead',d.cpl?d.cpl:'—','Biaya Iklan / Total Leads']);
+  rows+=csvRow(['','','']);
+
+  // ── SECTION 5: DATA HARIAN OMZET ──────────────────
+  if(d.pivot_omzet_month.length){
+    rows+=csvRow(['DATA HARIAN OMZET ('+ymLabel(SEL_MONTH)+')','','']);
+    rows+=csvRow(['Tanggal','Omzet Harian (Rp)','Target Harian (Rp)']);
+    d.pivot_omzet_month.forEach(function(r){
+      var tgl=r.date?r.date.toLocaleDateString('id-ID'):(r.label||'');
+      rows+=csvRow([tgl,r.val||0,d.target_harian]);
+    });
+    rows+=csvRow(['TOTAL',d.pivot_omzet_month.reduce(function(s,r){return s+(r.val||0);},0),'']);
+    rows+=csvRow(['','','']);
+  }
+
+  // ── SECTION 6: DATA HARIAN TRANSAKSI ──────────────
+  if(d.pivot_tx_month.length){
+    rows+=csvRow(['DATA HARIAN TRANSAKSI/NOTA ('+ymLabel(SEL_MONTH)+')','','']);
+    rows+=csvRow(['Tanggal','Jumlah Nota','']);
+    d.pivot_tx_month.forEach(function(r){
+      var tgl=r.date?r.date.toLocaleDateString('id-ID'):(r.label||'');
+      rows+=csvRow([tgl,r.count||0,'']);
+    });
+    rows+=csvRow(['TOTAL',d.transaksi,'']);
+    rows+=csvRow(['','','']);
+  }
+
+  // ── DOWNLOAD ──────────────────────────────────────
+  var filename='exec-dashboard-'+SEL_MONTH+'.csv';
+  var blob=new Blob(['\uFEFF'+rows],{type:'text/csv;charset=utf-8'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=filename;
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+}
+
+// ── EVENTS ────────────────────────────────────────────
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&D&&D._ts&&Date.now()-D._ts>CACHE_TTL){loadData(true);}});
+document.getElementById('btn-refresh').addEventListener('click',function(){lsSet(CACHE_KEY,null);loadData(true);});
+// ── PWA ───────────────────────────────────────────────
+// Icon (icon-192.png, icon-512.png) dan manifest.json sekarang file
+// statis di folder yang sama — bukan digambar ulang tiap app dibuka.
+// <link rel="manifest">/"apple-touch-icon" di <head> sudah nunjuk ke situ.
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('./sw.js')
+      .then(function(r){console.log('[SW] OK',r.scope);})
+      .catch(function(e){console.warn('[SW]',e);});
+  });
+}
+
+// ── INIT ─────────────────────────────────────────────
+document.body.classList.remove('dark');try{localStorage.removeItem('exec_theme');}catch(e){}
+SEL_MONTH=nowYM();
+loadData(false);
+</script>
+<script>
+// ── MOBILE: card dengan angka panjang jadi 1 kolom ─────
+// Ukuran font tidak diubah. Setelah render (dan saat tab/ukuran layar berubah) tiap .kpi-val diukur;
+// kalau angkanya tidak muat di kolomnya, card itu diberi .kpi-long supaya melebar penuh.
+(function(){
+  var mq=window.matchMedia('(max-width:750px)'),timer=0,mo=null;
+  function fit(){
+    timer=0;
+    var root=document.documentElement;
+    var cards=Array.prototype.slice.call(document.querySelectorAll('.kpi-card'));
+    cards.forEach(function(c){c.classList.remove('kpi-long');});
+    root.style.removeProperty('--kpi-long-fs');
+    if(mq.matches){
+      var hit=[];
+      cards.forEach(function(c){
+        var v=c.querySelector('.kpi-val');
+        if(v&&v.offsetParent!==null&&v.scrollWidth>v.clientWidth+1)hit.push(c);
+      });
+      hit.forEach(function(c){c.classList.add('kpi-long');});
+      // Card 1 kolom: angka dibesarkan. Dicari ukuran terbesar yang masih muat untuk SEMUA card 1 kolom yang tampil (ukurannya seragam).
+      if(hit.length){
+        var base=parseFloat(getComputedStyle(hit[0].querySelector('.kpi-val')).fontSize)||18;
+        [30,28,26,24,22,20].filter(function(px){return px>base;}).some(function(px){
+          root.style.setProperty('--kpi-long-fs',px+'px');
+          var fits=hit.every(function(c){var v=c.querySelector('.kpi-val');return v.scrollWidth<=v.clientWidth+1;});
+          if(!fits)root.style.removeProperty('--kpi-long-fs');
+          return fits;
+        });
+      }
+    }
+    if(mo)mo.takeRecords();
+  }
+  function later(){if(!timer)timer=setTimeout(fit,120);}
+  window.addEventListener('resize',later);
+  window.addEventListener('orientationchange',later);
+  window.addEventListener('load',later);
+  if(mq.addEventListener)mq.addEventListener('change',later);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+  if(window.MutationObserver){
+    mo=new MutationObserver(later);
+    mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['style','hidden']});
+  }
+  later();
+})();
+</script>
+</body>
+</html>
